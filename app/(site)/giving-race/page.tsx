@@ -8,7 +8,7 @@ export default function GivingRacePage() {
   return <section className="page-wrap"><div className="eyebrow">MOST GENEROUS COUNTY</div><h1 className="page-title">Give for your <em>county.</em></h1><p className="intro-copy">Every gift moves your county up the table. The score combines money raised (70%) with the number of donors (30%), so broad support counts as much as big gifts.</p>
     <div className="giving-hero">
       <div><div className="eyebrow">RAISED SO FAR</div><b>{givingRace.usd}</b><span>including {givingRace.local}</span><p>{givingRace.supporters} supporters · reported {givingRace.reported}</p></div>
-      <div className="giving-podium">{givingRace.leaders.map((e, i) => <div className="podium-row" key={e.county}><span>0{i + 1}</span><CountyMark name={e.county} /><b>{e.county}</b><strong>{e.score} pts</strong></div>)}</div>
+      <div className="giving-podium">{givingRace.leaders.map((e, i) => <div className="podium-row" key={e.county}><span className={`rank rank-${i + 1}`} aria-label={`Rank ${i + 1}`}>{i + 1}</span><CountyMark name={e.county} /><b>{e.county}</b><strong>{e.score} pts</strong></div>)}</div>
     </div>
     <div className="gv-grid">
       <div className="panel table-scroll"><div className="eyebrow">LEADERBOARD</div><table className="standings"><thead><tr><th>#</th><th>COUNTY</th><th>SCORE</th><th>RAISED</th><th>DONORS</th></tr></thead>

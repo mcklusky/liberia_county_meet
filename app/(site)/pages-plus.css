@@ -120,3 +120,71 @@
 .pub .page-wrap > .eyebrow:first-child + .page-title,
 .pub .page-wrap > .eyebrow:first-child + .page-title + .intro-copy { margin-top: -1px !important; padding-top: calc(var(--pp-pt, 0px) + 1px); }
 .pub .page-wrap > .eyebrow:first-child + .page-title { padding-top: 15px !important; }
+
+/* ================= Games look: ribbon, pictograms, medals ================= */
+.pub { --gold-1: #f7d774; --gold-2: #c9961f; --silver-1: #eef1f5; --silver-2: #9aa3ad; --bronze-1: #f0b27a; --bronze-2: #a0612a;
+  --ribbon: linear-gradient(90deg, #e0263a 0 20%, #f2b544 20% 40%, #1f8a3c 40% 60%, #1d5ba6 60% 80%, #7b3f8f 80% 100%); }
+
+/* Five-colour games ribbon under every page header and the home hero (colours from the flame emblem). */
+.pub .page-wrap > .eyebrow:first-child + .page-title + .intro-copy::after { content: ""; position: absolute; left: -100vmax; right: -100vmax; bottom: 0; height: 5px; background: var(--ribbon); background-size: 100% 100%; }
+.pub .h-hero { position: relative; }
+.pub .h-hero::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 5px; background: var(--ribbon); }
+
+/* Pictograms in white on a coloured tile */
+.pub .picto { display: block; width: 100%; height: 100%; }
+.pub .h-sport-icon, .pub .sport-symbol { display: grid !important; place-items: center; width: 64px !important; height: 64px !important; padding: 10px; border-radius: 18px !important; color: #fff; font-size: 0 !important; background: linear-gradient(135deg, #1d5ba6, #0b2a52) !important; box-shadow: 0 12px 24px -12px #0b2a52cc; }
+.pub .h-sport:nth-child(2) .h-sport-icon, .pub .sport-card:nth-child(2) .sport-symbol { background: linear-gradient(135deg, #f2b544, #d9822b) !important; box-shadow: 0 12px 24px -12px #d9822bcc; }
+.pub .h-sport:nth-child(3) .h-sport-icon, .pub .sport-card:nth-child(3) .sport-symbol { background: linear-gradient(135deg, #ff5a3c, #e0263a) !important; box-shadow: 0 12px 24px -12px #e0263acc; }
+.pub .h-sport:hover .picto, .pub .sport-card:hover .picto { animation: picto-bounce .6s var(--pp-ease); }
+@keyframes picto-bounce { 40% { transform: translateY(-4px) rotate(-6deg); } }
+
+/* Medal discs */
+.pub .rank { display: inline-grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; font-weight: 800; font-size: 14px; color: #0b2a52; background: #eef2f8; }
+.pub :is(.rank-1, .rank-2, .rank-3) { position: relative; box-shadow: inset 0 -2px 0 #0002, 0 4px 10px -4px #0006; }
+.pub .rank-1 { background: radial-gradient(circle at 35% 30%, #fff6c9, var(--gold-1) 35%, var(--gold-2)); color: #5a3d00; }
+.pub .rank-2 { background: radial-gradient(circle at 35% 30%, #fff, var(--silver-1) 35%, var(--silver-2)); color: #343c46; }
+.pub .rank-3 { background: radial-gradient(circle at 35% 30%, #ffe3c7, var(--bronze-1) 35%, var(--bronze-2)); color: #4a2508; }
+.pub .medal { display: inline-block; width: 12px; height: 12px; margin-right: 6px; border-radius: 50%; vertical-align: -1px; }
+.pub .medal-gold { background: radial-gradient(circle at 35% 30%, #fff6c9, var(--gold-1) 40%, var(--gold-2)); }
+.pub .medal-silver { background: radial-gradient(circle at 35% 30%, #fff, var(--silver-1) 40%, var(--silver-2)); }
+
+/* Top three in league tables get medal discs instead of plain numbers */
+.pub .standings:not(.hs-table) tbody tr:nth-child(-n+3) td:first-child { font-size: 0 !important; }
+.pub .standings:not(.hs-table) tbody tr:nth-child(-n+3) td:first-child::before { display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; font-size: 13px; font-weight: 800; box-shadow: inset 0 -2px 0 #0002, 0 3px 8px -3px #0006; }
+.pub .standings:not(.hs-table) tbody tr:nth-child(1) td:first-child::before { content: "1"; color: #5a3d00; background: radial-gradient(circle at 35% 30%, #fff6c9, var(--gold-1) 35%, var(--gold-2)); }
+.pub .standings:not(.hs-table) tbody tr:nth-child(2) td:first-child::before { content: "2"; color: #343c46; background: radial-gradient(circle at 35% 30%, #fff, var(--silver-1) 35%, var(--silver-2)); }
+.pub .standings:not(.hs-table) tbody tr:nth-child(3) td:first-child::before { content: "3"; color: #4a2508; background: radial-gradient(circle at 35% 30%, #ffe3c7, var(--bronze-1) 35%, var(--bronze-2)); }
+
+/* Giving race podium uses medal discs */
+.pub .podium-row > .rank { color: #0b2a52 !important; }
+.pub .podium-row > .rank-1 { color: #5a3d00 !important; } .pub .podium-row > .rank-2 { color: #343c46 !important; } .pub .podium-row > .rank-3 { color: #4a2508 !important; }
+
+/* Player awards: the MVP gets a gold medal, the rest a ribboned disc */
+.pub .award-placeholder { position: relative; background: linear-gradient(135deg, #1d5ba6, #0b2a52) !important; }
+.pub .award-placeholder::after { content: ""; position: absolute; left: 50%; top: -9px; width: 18px; height: 12px; transform: translateX(-50%); background: linear-gradient(90deg, #e0263a 0 33%, #fff 33% 66%, #1d5ba6 66%); clip-path: polygon(0 0, 100% 0, 80% 100%, 20% 100%); }
+.pub .award-card:first-child .award-placeholder { background: radial-gradient(circle at 35% 30%, #fff6c9, var(--gold-1) 35%, var(--gold-2)) !important; color: #5a3d00 !important; }
+
+/* Medal table */
+.pub .medals { overflow-x: auto; padding: 6px 14px 14px; border-radius: 20px; background: #fff; box-shadow: var(--pp-shadow); }
+.pub .medals table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.pub .medals th { padding: 12px 8px; font-size: 12px; font-weight: 700; color: #5d6b80; text-align: center; border-bottom: 1px solid #e6ecf4; white-space: nowrap; }
+.pub .medals th:nth-child(2), .pub .medals td:nth-child(2) { text-align: left; }
+.pub .medals td { height: 52px; padding: 0 8px; text-align: center; border-top: 1px solid #f1f4f9; font-weight: 600; color: #3b4a60; }
+.pub .medals td:nth-child(2) { font-weight: 700; color: #0b2a52; white-space: nowrap; }
+.pub .medals td:nth-child(2) .county-mark { margin-right: 10px; }
+.pub .medals td:nth-child(3) { color: #8a6100; font-weight: 800; }
+.pub .medals tbody tr { transition: background .15s; }
+.pub .medals tbody tr:hover { background: linear-gradient(90deg, #fff8e1, #fff); }
+.pub .medals-note { margin: 10px 0 0; font-size: 13px; color: #5d6b80; }
+/* Repeat the five colours so every one shows across very wide bands */
+.pub .page-wrap > .eyebrow:first-child + .page-title + .intro-copy::after, .pub .h-hero::after { background: repeating-linear-gradient(90deg, #e0263a 0 140px, #f2b544 140px 280px, #1f8a3c 280px 420px, #1d5ba6 420px 560px, #7b3f8f 560px 700px); }
+
+/* Sports page: three cards, pictogram on top, comfortable spacing */
+.pub .sports-grid { display: grid !important; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.pub .sport-card { display: grid !important; align-content: start; gap: 10px; padding: 28px !important; border-radius: 22px !important; }
+.pub .sport-card .sport-symbol { margin-bottom: 6px; }
+.pub .sport-card h2 { margin: 0; font-size: 30px; }
+.pub .sport-card p { margin: 0; color: #5d6b80; }
+.pub .sport-card a { margin-top: 6px; font-weight: 700; color: #1d5ba6; }
+@media (max-width: 860px) { .pub .sports-grid { grid-template-columns: 1fr; } }
+.pub .medals td:nth-child(2) .county-mark { vertical-align: middle; margin-top: -3px; }

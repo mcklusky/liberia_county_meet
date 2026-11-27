@@ -7,6 +7,8 @@ import { AdBanner } from "@/components/site/ad-banner";
 import { ads } from "@/lib/ads";
 import { givingRace, news, season, type County, type Fixture } from "@/lib/site-data";
 import type { StandingTeam } from "@/lib/standings";
+import { Pictogram } from "@/components/site/pictogram";
+import { MedalTable } from "@/components/site/medal-table";
 
 const OPENING = new Date("2026-12-05T18:00:00Z"); // 6:00 PM Monrovia (GMT)
 
@@ -27,9 +29,9 @@ const fmtDate = (d: string) => new Date(`${d}T12:00:00Z`).toLocaleDateString("en
 const pad = (n: number) => String(n).padStart(2, "0");
 
 const sports = [
-  { name: "Football", icon: "⚽", copy: "The marquee competition. Four groups, knockout glory.", href: "/sports" },
-  { name: "Basketball", icon: "🏀", copy: "Fast breaks and county pride under the lights.", href: "/sports" },
-  { name: "Kickball", icon: "🥎", copy: "Liberia's beloved game, played county against county.", href: "/sports" },
+  { name: "Football", copy: "The marquee competition. Four groups, knockout glory.", href: "/sports" },
+  { name: "Basketball", copy: "Fast breaks and county pride under the lights.", href: "/sports" },
+  { name: "Kickball", copy: "Liberia's beloved game, played county against county.", href: "/sports" },
 ];
 
 function MatchRow({ fixture }: { fixture: Fixture }) {
@@ -93,7 +95,7 @@ export function HomeView({ fixtures, counties, tables }: { fixtures: Fixture[]; 
       <header className="h-head"><div><span className="h-eyebrow">Three sports</span><h2>One national stage</h2></div></header>
       <div className="h-sports">
         {sports.map((s) => <Link key={s.name} href={s.href} className="h-sport">
-          <span className="h-sport-icon" aria-hidden="true">{s.icon}</span><h3>{s.name}</h3><p>{s.copy}</p><span className="h-arrow">Explore →</span>
+          <span className="h-sport-icon"><Pictogram sport={s.name} /></span><h3>{s.name}</h3><p>{s.copy}</p><span className="h-arrow">Explore →</span>
         </Link>)}
       </div>
     </section>
@@ -128,6 +130,12 @@ export function HomeView({ fixtures, counties, tables }: { fixtures: Fixture[]; 
         <Link className="h-btn h-btn-light" href="/giving-race">Support your county</Link>
         <small>Reported {givingRace.reported}</small>
       </div>
+    </section>
+
+    {/* MEDAL TABLE */}
+    <section className="h-section">
+      <header className="h-head"><div><span className="h-eyebrow">Roll of honour</span><h2>Medal table</h2></div><Link className="h-link" href="/history">Full history →</Link></header>
+      <MedalTable limit={8} />
     </section>
 
     {/* COUNTIES */}

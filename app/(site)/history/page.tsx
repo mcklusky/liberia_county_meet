@@ -1,5 +1,6 @@
 import { CountyMark } from "@/components/fixture-card";
 import { champions, footballTitles, partners } from "@/lib/site-data";
+import { MedalTable } from "@/components/site/medal-table";
 
 export const metadata = { title: "History | Liberia County Meet" };
 
@@ -12,6 +13,8 @@ export default function HistoryPage() {
       </tr>)}</tbody></table></div>
     <div className="section-heading"><h2 className="section-title">Football titles, all time</h2></div>
     <div className="hs-titles">{footballTitles.map(([county, n]) => <div key={county} className="panel"><CountyMark name={county} /><b>{county}</b><strong>{n}</strong></div>)}</div>
+    <div className="section-heading"><h2 className="section-title">Medal table</h2></div>
+    <MedalTable />
     <div className="section-heading"><h2 className="section-title">Partners</h2></div>
     <div className="hs-partners">{partners.map((p) => <span key={p}>{p}</span>)}</div>
   </section>;
