@@ -1,30 +1,38 @@
 "use client";
 
 import Link from "next/link";
-import { Logo } from "@/components/logo";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef } from "react";
 
-const links = [
-  ["Competitions", "/competitions"], ["Sports", "/sports"], ["Matches", "/fixtures"],
-  ["Live", "/live"], ["Results", "/results"], ["Standings", "/standings"], ["Counties", "/counties"],
-];
-const moreLinks = [["Giving race", "/giving-race"], ["News", "/news"], ["Fan zone", "/fan-zone"], ["Players", "/players"], ["History", "/history"], ["Daily reports", "/daily-reports"]];
+const main = [["Matches", "/fixtures"], ["Live", "/live"], ["Results", "/results"], ["Tables", "/standings"], ["Counties", "/counties"], ["Sports", "/sports"]];
+const more = [["Competition", "/competitions"], ["Giving race", "/giving-race"], ["News", "/news"], ["Fan zone", "/fan-zone"], ["Players", "/players"], ["History", "/history"], ["Daily reports", "/daily-reports"], ["Brand", "/brand"]];
 
 export function SiteHeader() {
   const pathname = usePathname();
-  const mobileMenu = useRef<HTMLDetailsElement>(null);
+  const menu = useRef<HTMLDetailsElement>(null);
   const moreMenu = useRef<HTMLDetailsElement>(null);
-  useEffect(() => { mobileMenu.current?.removeAttribute("open"); moreMenu.current?.removeAttribute("open"); }, [pathname]);
-  const active = (href: string) => href === "/" ? pathname === "/" : pathname === href || pathname.startsWith(`${href}/`);
-  return <>
-    <div className="top-strip"><span className="pulse-dot" /> 2026/27 MEET OPENS DECEMBER 5 <Link href="/fixtures">See the schedule <span aria-hidden="true">→</span></Link></div>
-    <header className="site-header">
-      <Link className="site-brand" href="/" aria-label="National County Sports Meet home"><Logo size={42} /></Link>
-      <nav className="desktop-nav" aria-label="Main navigation">{links.map(([name, href]) => <Link href={href} key={href} aria-current={active(href) ? "page" : undefined}>{name}</Link>)}</nav>
-      <details className="desktop-more" ref={moreMenu}><summary>More</summary><nav aria-label="More pages">{moreLinks.map(([name, href]) => <Link href={href} key={href} aria-current={active(href) ? "page" : undefined}>{name}</Link>)}</nav></details>
-      <Link className="donate-cta" href="/tickets">Tickets <span aria-hidden="true">→</span></Link>
-      <details className="mobile-nav" ref={mobileMenu}><summary aria-label="Open site navigation">☰</summary><nav aria-label="Mobile navigation">{links.map(([name, href]) => <Link href={href} key={href} aria-current={active(href) ? "page" : undefined}>{name}</Link>)}{moreLinks.map(([name, href]) => <Link href={href} key={href} aria-current={active(href) ? "page" : undefined}>{name}</Link>)}</nav></details>
-    </header>
-  </>;
+  useEffect(() => { menu.current?.removeAttribute("open"); moreMenu.current?.removeAttribute("open"); }, [pathname]);
+  const cur = (href: string) => (pathname === href || pathname.startsWith(`${href}/`) ? "page" : undefined);
+  const links = (list: string[][]) => list.map(([name, href]) => <Link key={href} href={href} aria-current={cur(href)}>{name}</Link>);
+  return <header className="hd">
+    <div className="hd-in">
+      <Link className="hd-brand" href="/" aria-label="National County Sports Meet home">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src="/brand/official-emblem.png" alt="" width={30} height={40} />
+        <span><small>National County</small>Sports Meet</span>
+      </Link>
+      <nav className="hd-nav" aria-label="Main">{links(main)}
+        <details className="hd-more" ref={moreMenu}><summary>More</summary><div className="hd-pop">{links(more)}</div></details>
+      </nav>
+      <Link className="btn btn-red hd-cta" href="/tickets">Tickets</Link>
+      <details className="hd-menu" ref={menu}>
+        <summary aria-label="Menu"><span /><span /><span /></summary>
+        <nav className="hd-sheet" aria-label="All pages">
+          <div>{links(main)}</div>
+          <div>{links(more)}</div>
+          <Link className="btn btn-red" href="/tickets">Get tickets</Link>
+        </nav>
+      </details>
+    </div>
+  </header>;
 }

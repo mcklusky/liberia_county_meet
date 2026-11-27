@@ -1,3 +1,11 @@
 import { TicketBuilder } from "@/components/ticket-builder";
+import { PageHead } from "@/components/site/ui";
 
-export default function TicketsPage(){return <section className="page-wrap"><div className="eyebrow">MATCHDAY ADMISSION</div><h1 className="page-title">Find your <em>seat.</em></h1><p className="intro-copy">Browse upcoming fixtures and ticket categories. Prices and availability below are examples only; ticketing is not active on this prototype.</p><TicketBuilder/></section>}
+export const metadata = { title: "Tickets | National County Sports Meet" };
+
+export default function TicketsPage() {
+  return <>
+    <PageHead title="Tickets" lead="Pick a match and your seats. Prices are examples: ticket sales are not open on this site yet." />
+    <div className="wrap pg"><TicketBuilder /></div>
+  </>;
+}

@@ -1,3 +1,11 @@
 import { FanZone } from "@/components/fan-zone";
+import { PageHead } from "@/components/site/ui";
 
-export default function FanZonePage(){return <section className="page-wrap"><div className="eyebrow">PLAY ALONG · 2026 / 27 SEASON</div><h1 className="page-title">Fan <em>zone.</em></h1><p className="intro-copy">Make score predictions for the opening fixtures and share your county pride.</p><div className="panel"><div className="section-heading"><div><div className="eyebrow">FOOTBALL</div><h2 className="section-title">Predict the results</h2></div><span className="muted-note">Demo only · predictions are not submitted</span></div><FanZone/></div><p className="notice">The official site offers its own games and prize registration. This prototype does not collect registrations or enter prize draws.</p></section>}
+export const metadata = { title: "Fan zone | National County Sports Meet" };
+
+export default function FanZonePage() {
+  return <>
+    <PageHead title="Predict the scores" lead="Call the opening football matches before kick-off. Predictions stay on this device; there is no account or prize draw." />
+    <div className="wrap pg"><FanZone /></div>
+  </>;
+}

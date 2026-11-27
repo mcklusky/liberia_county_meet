@@ -2,5 +2,31 @@
 
 import { useState } from "react";
 import { fixtures } from "@/lib/site-data";
+import { Kit } from "@/components/site/kit";
+import { fmtDay } from "@/components/site/ui";
 
-export function FanZone(){const matches=fixtures.filter((fixture)=>fixture.sport==="Football").slice(0,5);const [message,setMessage]=useState("");const [predictions,setPredictions]=useState<Record<string,{home:string;away:string}>>({});function save(){const count=Object.values(predictions).filter((item)=>item.home!==""&&item.away!=="").length;if(!count){setMessage("Add at least one prediction first.");return}setMessage(`${count} prediction${count===1?"":"s"} saved for this visit. No account or prize entry is connected.`)}return <><div className="prediction-list">{matches.map((match)=><div className="prediction-row" key={match.id}><div><small>GROUP {match.group} · {match.date.slice(5).replace("-","/")}</small><b>{match.home} <span>vs</span> {match.away}</b><em>{match.venue}</em></div><label><span className="visually-hidden">{match.home} predicted score</span><input type="number" min="0" max="99" value={predictions[match.id]?.home??""} onChange={(event)=>setPredictions({...predictions,[match.id]:{home:event.target.value,away:predictions[match.id]?.away??""}})}/></label><i>–</i><label><span className="visually-hidden">{match.away} predicted score</span><input type="number" min="0" max="99" value={predictions[match.id]?.away??""} onChange={(event)=>setPredictions({...predictions,[match.id]:{home:predictions[match.id]?.home??"",away:event.target.value}})}/></label></div>)}</div><div className="prediction-actions"><button className="button-lime" onClick={save}>Save predictions <span>↗</span></button>{message&&<p role="status">{message}</p>}</div></>}
+type Pick = { home: string; away: string };
+
+export function FanZone() {
+  const matches = fixtures.filter((f) => f.sport === "Football").slice(0, 5);
+  const [picks, setPicks] = useState<Record<string, Pick>>({});
+  const [message, setMessage] = useState("");
+  const set = (id: string, side: keyof Pick, v: string) => setPicks((p) => ({ ...p, [id]: { ...(p[id] ?? { home: "", away: "" }), [side]: v.replace(/\D/g, "").slice(0, 2) } }));
+  const save = () => {
+    const n = Object.values(picks).filter((p) => p.home !== "" && p.away !== "").length;
+    setMessage(n ? `Saved ${n} ${n === 1 ? "prediction" : "predictions"} on this device.` : "Enter both scores for at least one match first.");
+  };
+  return <div className="fz">
+    <ol className="fz-list">{matches.map((m) => <li key={m.id} className="fz-row">
+      <span className="fz-meta">{fmtDay(m.date)}, Group {m.group}<span>{m.venue}</span></span>
+      <span className="fz-team"><Kit county={m.home} size={40} /><b>{m.home}</b></span>
+      <span className="fz-score">
+        <input inputMode="numeric" aria-label={`${m.home} goals`} value={picks[m.id]?.home ?? ""} onChange={(e) => set(m.id, "home", e.target.value)} />
+        <i>–</i>
+        <input inputMode="numeric" aria-label={`${m.away} goals`} value={picks[m.id]?.away ?? ""} onChange={(e) => set(m.id, "away", e.target.value)} />
+      </span>
+      <span className="fz-team fz-away"><b>{m.away}</b><Kit county={m.away} size={40} /></span>
+    </li>)}</ol>
+    <div className="fz-actions"><button type="button" className="btn btn-red" onClick={save}>Save predictions</button><p role="status">{message}</p></div>
+  </div>;
+}

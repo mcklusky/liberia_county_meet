@@ -1,19 +1,38 @@
-import { CountyMark } from "@/components/fixture-card";
+import Link from "next/link";
 import { season, type Fixture } from "@/lib/site-data";
 import type { PublicEvent } from "@/lib/data";
+import { Kit, slugOf } from "@/components/site/kit";
+import { Empty, StatusTag, fmtDay } from "@/components/site/ui";
+import { EventIcon } from "@/components/site/event-icon";
 
-const statusLabel: Record<Fixture["status"], string> = { scheduled: "UPCOMING", live: "● LIVE", final: "FULL TIME", postponed: "POSTPONED", cancelled: "CANCELLED", abandoned: "ABANDONED" };
-
-const icon: Record<string, string> = { kickoff: "▶", goal: "⚽", yellow_card: "🟨", red_card: "🟥", substitution: "⇄", full_time: "■" };
 const label: Record<string, string> = { kickoff: "Kick-off", goal: "Goal", yellow_card: "Yellow card", red_card: "Red card", substitution: "Substitution", full_time: "Full time" };
 
-export function MatchDetails({ fixture, events = [] }: { fixture: Fixture; events?: PublicEvent[] }) {
-  const date = new Date(`${fixture.date}T12:00:00Z`).toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long", timeZone: "UTC" });
-  const hasScore = fixture.homeScore !== undefined && fixture.awayScore !== undefined;
-  return <section className="page-wrap"><div className="eyebrow">GROUP {fixture.group} · {fixture.sport.toUpperCase()}</div><h1 className="page-title">Match <em>centre.</em></h1>
-    <div className="match-centre"><div className="match-centre-meta"><span>{statusLabel[fixture.status]}</span><span>{date} · {fixture.time}</span></div>
-      <div className="match-centre-teams"><div><CountyMark name={fixture.home} /><h2>{fixture.home}</h2></div><span>{hasScore ? `${fixture.homeScore} – ${fixture.awayScore}` : "VS"}</span><div><CountyMark name={fixture.away} /><h2>{fixture.away}</h2></div></div>
-      <div className="match-centre-meta"><span className="venue-pill">{fixture.venue}</span><span>{fixture.city}</span></div></div>
-    {(fixture.status === "postponed" || fixture.status === "cancelled" || fixture.status === "abandoned") && <p className="admin-notice public-schedule-notice"><b>Schedule update</b><span>This match has been {fixture.status} by the organisers. Check back for a new date.</span></p>}
-    <div className="match-details-grid"><div className="panel"><div className="eyebrow">MATCH INFORMATION</div><dl><dt>Competition</dt><dd>{season.name}</dd><dt>Sport</dt><dd>{fixture.sport}</dd><dt>Group</dt><dd>Group {fixture.group}</dd><dt>Venue</dt><dd>{fixture.venue}, {fixture.city}</dd><dt>Kick-off</dt><dd>{fixture.time}</dd></dl></div>{events.length ? <div className="panel"><div className="eyebrow">MATCH TIMELINE</div><ol className="lv-events lv-events-full">{[...events].reverse().map((e) => <li key={e.id}><time>{e.minute}′</time><span>{icon[e.type]}</span>{label[e.type] ?? e.type}{e.team && ` · ${e.team}`}{e.player && <em className="lv-player"> — {e.player}</em>}</li>)}</ol></div> : <div className="empty-state"><b>Match updates will appear here.</b><p>Goals, cards and substitutions show up live once the match starts.</p></div>}</div><p className="notice">{season.notice}</p></section>;
+export function MatchDetails({ fixture: f, events = [] }: { fixture: Fixture; events?: PublicEvent[] }) {
+  const scored = f.homeScore !== undefined && f.awayScore !== undefined && f.status !== "scheduled";
+  const off = f.status === "postponed" || f.status === "cancelled" || f.status === "abandoned";
+  return <>
+    <header className={`mc is-${f.status}`}>
+      <div className="wrap">
+        <p className="mc-top"><Link href="/fixtures">Matches</Link><span>{f.sport}, Group {f.group}</span><StatusTag status={f.status} /></p>
+        <div className="mc-board">
+          <Link className="mc-side" href={`/counties/${slugOf(f.home)}`}><Kit county={f.home} size={120} /><h1>{f.home}</h1></Link>
+          <div className="mc-mid">{scored ? <strong>{f.homeScore}<i>–</i>{f.awayScore}</strong> : <><strong className="mc-time">{f.time}</strong><span>{fmtDay(f.date, "long")}</span></>}</div>
+          <Link className="mc-side" href={`/counties/${slugOf(f.away)}`}><Kit county={f.away} size={120} /><h1>{f.away}</h1></Link>
+        </div>
+        <p className="mc-venue">{f.venue}, {f.city}</p>
+      </div>
+    </header>
+    <div className="wrap pg">
+      {off && <p className="alert"><b>Schedule change.</b> The organisers have {f.status} this match. A new date will be published here.</p>}
+      <div className="mc-grid">
+        <section className="panel">
+          <h2>Match details</h2>
+          <dl className="facts"><dt>Competition</dt><dd>{season.name}</dd><dt>Sport</dt><dd>{f.sport}</dd><dt>Group</dt><dd>Group {f.group}</dd><dt>Date</dt><dd>{fmtDay(f.date, "long")}</dd><dt>Start</dt><dd>{f.time}</dd><dt>Venue</dt><dd>{f.venue}, {f.city}</dd></dl>
+        </section>
+        {events.length ? <section className="panel"><h2>Timeline</h2><ol className="tl">{[...events].reverse().map((e) => <li key={e.id}><time>{e.minute ? `${e.minute}′` : ""}</time><EventIcon type={e.type} /><span>{label[e.type] ?? e.type}{e.team && `, ${e.team}`}{e.player && <em> {e.player}</em>}</span></li>)}</ol></section>
+          : <Empty title="The timeline starts at kick-off"><p>Goals, cards and substitutions appear here as the official records them.</p></Empty>}
+      </div>
+      <p className="note">{season.notice}</p>
+    </div>
+  </>;
 }

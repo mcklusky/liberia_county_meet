@@ -1,4 +1,18 @@
 import Link from "next/link";
-import { season } from "@/lib/site-data";
+import { PageHead } from "@/components/site/ui";
+import { groupHosts, season } from "@/lib/site-data";
 
-export default function CompetitionsPage(){return <section className="page-wrap"><div className="eyebrow">LIBERIA · 2026 / 27</div><h1 className="page-title">One meet. <em>Fifteen counties.</em></h1><p className="intro-copy">The National County Sports Meet brings county teams together in football, basketball and kickball.</p><div className="competition-card"><div><span className="pill">SCHEDULE PROVISIONAL</span><h2>{season.name}</h2><p>Opening day: {season.opens}</p><p>Four groups · Group stage format</p><p>Organiser and operational permissions are pending confirmation for this prototype.</p></div><Link className="button-lime" href="/fixtures">View fixtures ↗</Link></div><p className="notice">Season, sports and fixture information follow the public meet site as of November 27, 2026.</p></section>}
+export const metadata = { title: "Competition | National County Sports Meet" };
+
+export default function CompetitionsPage() {
+  return <>
+    <PageHead title="The 2026/27 meet" lead={`Opens ${season.opens}. Organised by the ${season.organizer}.`} />
+    <div className="wrap pg">
+      <div className="comp">
+        <section className="panel"><h2>Format</h2><p>{season.format}</p><p>{season.points}</p><Link className="btn btn-red" href="/fixtures">See the matches</Link></section>
+        <section className="panel"><h2>Group hosts</h2><dl className="facts">{Object.entries(groupHosts).map(([g, h]) => <div key={g} className="facts-row"><dt>Group {g}</dt><dd>{h}</dd></div>)}</dl></section>
+      </div>
+      <p className="note">The schedule is provisional. Details follow the organisers&apos; public site as of 27 November 2026.</p>
+    </div>
+  </>;
+}

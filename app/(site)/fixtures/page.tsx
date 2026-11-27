@@ -1,10 +1,14 @@
 import { FixtureBrowser } from "@/components/fixture-browser";
+import { PageHead } from "@/components/site/ui";
 import { getFixtures } from "@/lib/data";
 import { season } from "@/lib/site-data";
 
-export const metadata = { title: "Fixtures | Liberia County Meet" };
+export const metadata = { title: "Matches | National County Sports Meet" };
 
 export default async function FixturesPage() {
   const fixtures = await getFixtures();
-  return <section className="page-wrap"><div className="eyebrow">2026 / 27 NATIONAL COUNTY SPORTS MEET</div><h1 className="page-title">The road to <em>glory.</em></h1><p className="intro-copy">Browse fixtures by sport, group, county or venue. Times shown as TBA have not been confirmed by the organisers.</p><FixtureBrowser fixtures={fixtures} /><p className="notice">{season.notice}</p></section>;
+  return <>
+    <PageHead title="Matches" lead="Every published fixture for the 2026/27 meet. Filter by sport or group, or search for your county." />
+    <div className="wrap pg"><FixtureBrowser fixtures={fixtures} /><p className="note">{season.notice}</p></div>
+  </>;
 }

@@ -1,28 +1,36 @@
 import Link from "next/link";
 import { AutoRefresh } from "@/components/auto-refresh";
-import { CountyMark, FixtureCard } from "@/components/fixture-card";
+import { Kit } from "@/components/site/kit";
+import { Empty, MatchRow, PageHead, SectionHead } from "@/components/site/ui";
+import { EventIcon } from "@/components/site/event-icon";
 import { getFixtures, getMatchEvents } from "@/lib/data";
 import { eventLabel } from "@/lib/scoring";
 
-export const metadata = { title: "Live | Liberia County Meet" };
-const icon: Record<string, string> = { kickoff: "▶", goal: "⚽", yellow_card: "🟨", red_card: "🟥", substitution: "⇄", full_time: "■" };
+export const metadata = { title: "Live | National County Sports Meet" };
 
 export default async function LivePage() {
   const fixtures = await getFixtures();
   const live = fixtures.filter((f) => f.status === "live");
   const events = await Promise.all(live.map((f) => getMatchEvents(f.dbId!)));
   const finals = fixtures.filter((f) => f.status === "final" && f.homeScore !== undefined).reverse().slice(0, 6);
-  const next = fixtures.filter((f) => f.status === "scheduled").slice(0, 3);
-  return <section className="page-wrap"><div className="eyebrow">LIVE MATCH CENTRE</div><h1 className="page-title">Follow every <em>moment.</em></h1><p className="intro-copy">Scores update automatically every few seconds while this page is open.</p>
+  const next = fixtures.filter((f) => f.status === "scheduled").slice(0, 4);
+  return <>
+    <PageHead title="Live" lead="Scores refresh on their own every 10 seconds while this page is open." />
     <AutoRefresh seconds={10} />
-    {live.length ? <div className="lv-grid">{live.map((f, i) => <Link href={`/fixtures/${f.id}`} className="lv-card" key={f.id}>
-      <div className="lv-top"><span className="h-status h-status-live">● Live</span><span>{f.sport} · Group {f.group}</span></div>
-      <div className="lv-score"><div><CountyMark name={f.home} /><b>{f.home}</b></div><strong>{f.homeScore}<i>–</i>{f.awayScore}</strong><div><CountyMark name={f.away} /><b>{f.away}</b></div></div>
-      <ol className="lv-events">{events[i].filter((e) => e.type !== "kickoff").slice(-4).reverse().map((e) => <li key={e.id}><time>{e.minute}′</time><span>{icon[e.type]}</span>{eventLabel[e.type]}{e.team && ` · ${e.team}`}{e.player && <em className="lv-player"> — {e.player}</em>}</li>)}</ol>
-      <div className="lv-foot">{f.venue}, {f.city}</div>
-    </Link>)}</div>
-      : <div className="empty-state"><b>No matches are live right now.</b><p>When an official starts a match, the live score appears here automatically.</p></div>}
-    {finals.length > 0 && <><div className="section-heading"><h2 className="section-title">Latest results</h2></div><div className="fixture-grid">{finals.map((f) => <FixtureCard key={f.id} fixture={f} />)}</div></>}
-    {next.length > 0 && <><div className="section-heading"><h2 className="section-title">Coming up</h2><Link className="plain-link" href="/fixtures">Full schedule →</Link></div><div className="fixture-grid">{next.map((f) => <FixtureCard key={f.id} fixture={f} />)}</div></>}
-  </section>;
+    <div className="wrap pg">
+      {live.length ? <div className="live-grid">{live.map((f, i) => <Link href={`/fixtures/${f.id}`} className="lc" key={f.id}>
+        <span className="lc-top"><span className="tag tag-live">Live</span><span>{f.sport}, Group {f.group}</span></span>
+        <span className="lc-score">
+          <span className="lc-side"><Kit county={f.home} size={56} /><b>{f.home}</b></span>
+          <strong>{f.homeScore}<i>–</i>{f.awayScore}</strong>
+          <span className="lc-side"><Kit county={f.away} size={56} /><b>{f.away}</b></span>
+        </span>
+        {events[i].length > 0 && <ol className="tl tl-short">{events[i].filter((e) => e.type !== "kickoff").slice(-3).reverse().map((e) => <li key={e.id}><time>{e.minute}′</time><EventIcon type={e.type} /><span>{eventLabel[e.type]}{e.team && `, ${e.team}`}{e.player && <em> {e.player}</em>}</span></li>)}</ol>}
+        <span className="lc-foot">{f.venue}, {f.city}</span>
+      </Link>)}</div>
+        : <Empty title="No matches are live right now"><p>When an official starts a match, its score appears here without reloading.</p>{next[0] && <Link className="btn btn-line-dark" href={`/fixtures/${next[0].id}`}>Next up: {next[0].home} v {next[0].away}</Link>}</Empty>}
+      {finals.length > 0 && <section className="blk"><SectionHead title="Latest results" link={["All results", "/results"]} /><div className="ml-rows">{finals.map((f) => <MatchRow key={f.id} f={f} />)}</div></section>}
+      {next.length > 0 && <section className="blk"><SectionHead title="Coming up" link={["Full schedule", "/fixtures"]} /><div className="ml-rows">{next.map((f) => <MatchRow key={f.id} f={f} />)}</div></section>}
+    </div>
+  </>;
 }

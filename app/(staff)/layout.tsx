@@ -1,4 +1,11 @@
 import type { Metadata } from "next";
+// The staff tools keep the original stylesheet stack; the public site has its own (app/(site)/site.css).
+import "../globals.css";
+import "../theme.css";
+import "../modern.css";
+import "../home.css";
+import "../pages.css";
+import "../brand.css";
 import { StaffTopbar } from "@/components/staff-topbar";
 import { getCurrentUser } from "@/lib/session";
 
