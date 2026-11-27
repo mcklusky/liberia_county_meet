@@ -228,3 +228,21 @@
 /* History grid (13 photos): plain even grid, no spans */
 .pub .gal:has(> :nth-child(8)) { grid-auto-flow: row; }
 .pub .gal:has(> :nth-child(8)) > * { grid-column: auto !important; grid-row: auto !important; }
+
+/* ================= Welcome screen: animated emblem ================= */
+.pub .wl { position: fixed; inset: 0; z-index: 200; display: grid; place-content: center; justify-items: center; gap: 22px; cursor: pointer;
+  background: radial-gradient(ellipse 60% 60% at 50% 40%, #12366e, #061a33 70%); transition: opacity .5s, visibility .5s; }
+.pub .wl.wl-out { opacity: 0; visibility: hidden; }
+.pub .wl-mark { position: relative; width: 220px; height: 220px; display: grid; place-items: center; }
+.pub .wl-mark img { position: relative; width: 150px; height: auto; padding: 18px; border-radius: 50%; background: #fff; aspect-ratio: 1; object-fit: contain;
+  box-shadow: 0 0 0 0 #f2b54466, 0 20px 50px -10px #000a; animation: wl-rise .8s cubic-bezier(.2,.8,.2,1.2) both, wl-glow 1.6s ease-out .9s both; }
+.pub .wl-ring { position: absolute; inset: 0; transform: rotate(-90deg); }
+.pub .wl-ring circle { stroke-linecap: round; opacity: 0; animation: wl-draw .7s cubic-bezier(.2,.7,.2,1) both; }
+.pub .wl-name { margin: 0; display: grid; text-align: center; color: #fff; font: 800 34px/1 var(--f), system-ui, sans-serif; font-variation-settings: "wdth" 70; letter-spacing: .01em; animation: wl-up .6s ease 1.25s both; }
+.pub .wl-name small { margin-bottom: 6px; font-size: 15px; font-weight: 600; color: #f2b544; letter-spacing: .14em; text-transform: uppercase; font-variation-settings: normal; }
+.pub .wl-skip { position: absolute; bottom: 28px; margin: 0; font: 500 13px var(--f), sans-serif; color: #93a8c4; animation: wl-up .5s ease 1.6s both; }
+@keyframes wl-rise { from { opacity: 0; transform: translateY(30px) scale(.6); } }
+@keyframes wl-glow { 0% { box-shadow: 0 0 0 0 #f2b54499, 0 20px 50px -10px #000a; } 100% { box-shadow: 0 0 0 40px #f2b54400, 0 20px 50px -10px #000a; } }
+@keyframes wl-draw { from { opacity: 1; stroke-dasharray: 0 500; } to { opacity: 1; } }
+@keyframes wl-up { from { opacity: 0; transform: translateY(12px); } }
+@media (prefers-reduced-motion: reduce) { .pub .wl { display: none; } }
