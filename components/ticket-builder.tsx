@@ -2,47 +2,6 @@
 
 import { useMemo, useState } from "react";
 import { fixtures } from "@/lib/site-data";
-import { Kit } from "@/components/site/kit";
-import { fmtDay } from "@/components/site/ui";
 
-const types = [
-  { id: "grandstand", name: "Grandstand", note: "Covered seating", price: 1500 },
-  { id: "county", name: "County stand", note: "With the travelling supporters", price: 800 },
-  { id: "youth", name: "Youth", note: "Under 18", price: 350 },
-];
-const fmt = (n: number) => `L$${n.toLocaleString("en-US")}`;
-
-export function TicketBuilder() {
-  const [eventId, setEventId] = useState(fixtures.find((f) => f.sport === "Football")?.id ?? fixtures[0].id);
-  const [qty, setQty] = useState<Record<string, number>>({});
-  const [message, setMessage] = useState("");
-  const total = useMemo(() => types.reduce((sum, t) => sum + (qty[t.id] || 0) * t.price, 0), [qty]);
-  const count = Object.values(qty).reduce((a, b) => a + b, 0);
-  const ev = fixtures.find((f) => f.id === eventId)!;
-  const step = (id: string, d: number) => { setMessage(""); setQty((q) => ({ ...q, [id]: Math.max(0, Math.min(10, (q[id] || 0) + d)) })); };
-  return <div className="tk">
-    <div className="tk-main">
-      <label className="field"><span>Match</span>
-        <select value={eventId} onChange={(e) => { setEventId(e.target.value); setMessage(""); }}>{fixtures.map((f) => <option key={f.id} value={f.id}>{f.home} v {f.away}, {f.sport}, {fmtDay(f.date)}</option>)}</select>
-      </label>
-      <h2>Seats</h2>
-      <ul className="tk-types">{types.map((t) => <li key={t.id}>
-        <span><b>{t.name}</b><small>{t.note}</small></span>
-        <strong>{fmt(t.price)}</strong>
-        <span className="qty">
-          <button type="button" aria-label={`One fewer ${t.name}`} onClick={() => step(t.id, -1)} disabled={!qty[t.id]}>−</button>
-          <output aria-live="polite" aria-label={`${t.name} tickets`}>{qty[t.id] || 0}</output>
-          <button type="button" aria-label={`One more ${t.name}`} onClick={() => step(t.id, 1)}>+</button>
-        </span>
-      </li>)}</ul>
-    </div>
-    <aside className="stub">
-      <div className="stub-teams"><Kit county={ev.home} size={52} /><span>v</span><Kit county={ev.away} size={52} /></div>
-      <h2>{ev.home} v {ev.away}</h2>
-      <p>{ev.sport}, {fmtDay(ev.date, "long")}, {ev.time}<br />{ev.venue}, {ev.city}</p>
-      <div className="stub-total"><span>{count} {count === 1 ? "ticket" : "tickets"}</span><b>{fmt(total)}</b></div>
-      <button type="button" className="btn btn-red btn-full" disabled={!total} onClick={() => setMessage("Ticket sales are not open yet. Nothing has been charged.")}>Continue to payment</button>
-      <p className="stub-msg" role="status">{message}</p>
-    </aside>
-  </div>;
-}
+const types=[{id:"grandstand",name:"Grandstand",note:"Illustrative covered seating",price:1500},{id:"county",name:"County stand",note:"Illustrative supporters’ stand",price:800},{id:"youth",name:"Youth",note:"Illustrative youth category",price:350}];
+export function TicketBuilder(){const [eventId,setEventId]=useState("football-grandbassa-lofa");const [qty,setQty]=useState<Record<string,number>>({});const [message,setMessage]=useState("");const total=useMemo(()=>types.reduce((sum,type)=>sum+(qty[type.id]||0)*type.price,0),[qty]);const event=fixtures.find((item)=>item.id===eventId)!;const fmt=(n:number)=>`LRD ${n.toLocaleString("en-US")}`;return <div className="ticket-layout"><div className="panel"><label className="field-label">SELECT A FIXTURE<select className="filter-select ticket-event-select" value={eventId} onChange={(e)=>setEventId(e.target.value)}>{fixtures.map((item)=><option key={item.id} value={item.id}>{item.sport} · {item.home} vs {item.away} · {item.date.slice(5).replace("-","/")}</option>)}</select></label><h2 className="section-title ticket-categories-title">Ticket categories</h2>{types.map((type)=><div className="ticket-type" key={type.id}><span><b>{type.name}</b><small>{type.note}</small></span><strong>{fmt(type.price)}</strong><div className="quantity-control"><button aria-label={`Remove ${type.name}`} onClick={()=>setQty({...qty,[type.id]:Math.max(0,(qty[type.id]||0)-1)})}>−</button><output>{qty[type.id]||0}</output><button aria-label={`Add ${type.name}`} onClick={()=>setQty({...qty,[type.id]:(qty[type.id]||0)+1})}>＋</button></div></div>)}</div><aside className="panel order-summary"><div className="eyebrow">DEMO ORDER</div><h2 className="section-title">Your matchday</h2><p><b>{event.home} vs {event.away}</b><br />{event.date} · {event.time}<br />{event.venue}, {event.city}</p><div className="order-total"><span>Illustrative total</span><b>{fmt(total)}</b></div><button className="button-dark" onClick={()=>setMessage("Checkout is not connected. Prices and inventory are examples only.")} disabled={!total}>Continue to checkout ↗</button>{message&&<p className="form-message" role="status">{message}</p>}<small>Payment provider, currency, fees, inventory and refunds require organiser confirmation.</small></aside></div>}

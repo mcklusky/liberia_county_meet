@@ -1,44 +1,18 @@
-import { Kit } from "@/components/site/kit";
-import { Flag, PageHead, SectionHead } from "@/components/site/ui";
+import { CountyMark } from "@/components/fixture-card";
 import { champions, footballTitles, partners } from "@/lib/site-data";
 
-export const metadata = { title: "History | National County Sports Meet" };
+export const metadata = { title: "History | Liberia County Meet" };
 
 export default function HistoryPage() {
-  const most = footballTitles[0][1];
-  return <>
-    <PageHead title="Since 1956" lead="Maryland won the first National County Sports Meet in 1956. Seventy years on, the Ministry of Youth and Sports still brings every county to one stage." />
-    <div className="wrap pg">
-      <figure className="hist-photo">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src="/img/history/ats-stadium-1954.jpg" alt="Crowds and dignitaries at the Antoinette Tubman Stadium in Monrovia, 1954, with the Liberian flag flying over the stand." width={600} height={396} loading="lazy" />
-        <figcaption>The Antoinette Tubman Stadium in Monrovia, 1954. Photo: Liberian Embassy in Washington, public domain, via Wikimedia Commons.</figcaption>
-      </figure>
-
-      <section className="blk"><SectionHead title="Recent champions" />
-        <ol className="seasons">{champions.map((c) => <li key={c.season} className="season">
-          <h3>{c.season}</h3>
-          <div className="season-wins">
-            {([["Football", c.football, c.footballRunnerUp], ["Kickball", c.kickball, c.kickballRunnerUp], ["Basketball", c.basketball, c.basketballRunnerUp]] as [string, string | undefined, string | undefined][]).map(([sport, w, r]) =>
-              <div key={sport} className={w ? "win" : "win win-none"}>
-                {w ? <Kit county={w} size={44} /> : <span className="win-blank" aria-hidden="true" />}
-                <span><small>{sport}</small><b>{w ?? "Not recorded"}</b>{r && <em>Runner-up: {r}</em>}</span>
-              </div>)}
-          </div>
-        </li>)}</ol>
-      </section>
-
-      <section className="blk"><SectionHead title="Football titles, all time" />
-        <ol className="bars">{footballTitles.map(([county, n]) => <li key={county}>
-          <span className="bars-name"><Flag name={county} size={22} />{county}</span>
-          <span className="bars-track"><span className="bars-fill" style={{ width: `${(n / most) * 100}%` }} /></span>
-          <b>{n}</b>
-        </li>)}</ol>
-      </section>
-
-      <section className="blk"><SectionHead title="Partners" />
-        <ul className="partners">{partners.map((p) => <li key={p}>{p}</li>)}</ul>
-      </section>
-    </div>
-  </>;
+  return <section className="page-wrap"><div className="eyebrow">SINCE 1956</div><h1 className="page-title">Sport, pride, <em>unity.</em></h1><p className="intro-copy">The National County Sports Meet has brought Liberia&apos;s counties together since 1956, when Maryland won the first title. It is organised by the Ministry of Youth and Sports.</p>
+    <div className="section-heading"><h2 className="section-title">Recent champions</h2></div>
+    <div className="panel table-scroll"><table className="standings hs-table"><thead><tr><th>SEASON</th><th>FOOTBALL</th><th>KICKBALL</th><th>BASKETBALL</th></tr></thead>
+      <tbody>{champions.map((c) => <tr key={c.season}><td>{c.season}</td>
+        {([[c.football, c.footballRunnerUp], [c.kickball, c.kickballRunnerUp], [c.basketball, c.basketballRunnerUp]] as [string | undefined, string | undefined][]).map(([w, r], i) => <td key={i}>{w ? <><CountyMark name={w} size="small" />{w}{r && <small className="hs-ru">runner-up {r}</small>}</> : <span className="muted-note">—</span>}</td>)}
+      </tr>)}</tbody></table></div>
+    <div className="section-heading"><h2 className="section-title">Football titles, all time</h2></div>
+    <div className="hs-titles">{footballTitles.map(([county, n]) => <div key={county} className="panel"><CountyMark name={county} /><b>{county}</b><strong>{n}</strong></div>)}</div>
+    <div className="section-heading"><h2 className="section-title">Partners</h2></div>
+    <div className="hs-partners">{partners.map((p) => <span key={p}>{p}</span>)}</div>
+  </section>;
 }

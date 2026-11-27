@@ -1,23 +1,12 @@
 import Link from "next/link";
-import { Kit } from "@/components/site/kit";
-import { Flag, PageHead } from "@/components/site/ui";
+import { CountyMark } from "@/components/fixture-card";
 import { getCounties } from "@/lib/data";
-import { groupHosts } from "@/lib/site-data";
 
-export const metadata = { title: "Counties | National County Sports Meet" };
+export const metadata = { title: "Counties | Liberia County Meet" };
 
 export default async function CountiesPage() {
   const counties = await getCounties();
-  return <>
-    <PageHead title="Counties" lead="Fifteen counties in four groups. Pick yours to see its matches, table position and squads." />
-    <div className="wrap pg">
-      <div className="groups">{["A", "B", "C", "D"].map((g) => <section className="grp" key={g}>
-        <h2>Group {g}<span>Hosted in {groupHosts[g]}</span></h2>
-        <div className="grp-list">{counties.filter((c) => c.group === g).map((c) => <Link className="cty" href={`/counties/${c.slug}`} key={c.slug}>
-          <Kit county={c.name} size={72} /><span><b>{c.name}</b><span className="cty-flag"><Flag name={c.name} size={18} />County flag</span></span>
-        </Link>)}</div>
-      </section>)}</div>
-      <p className="note">Kits are illustrations in each county&apos;s flag colours, not official team strips.</p>
-    </div>
-  </>;
+  return <section className="page-wrap"><div className="eyebrow">15 COUNTIES · 4 GROUPS · 3 SPORTS</div><h1 className="page-title">Fifteen counties.<br /><em>One heartbeat.</em></h1><p className="intro-copy">Choose a county to follow its group, upcoming fixtures and competition information.</p>
+    {["A", "B", "C", "D"].map((g) => <section className="county-group" key={g}><div className="section-heading"><h2 className="section-title">Group {g}</h2></div><div className="county-grid">{counties.filter((c) => c.group === g).map((c) => <Link className="county-card" href={`/counties/${c.slug}`} key={c.slug}><CountyMark name={c.name} /><span>{c.name}</span><small>Group {c.group}</small></Link>)}</div></section>)}
+  </section>;
 }

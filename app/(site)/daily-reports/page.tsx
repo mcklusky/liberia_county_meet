@@ -1,11 +1,9 @@
 import Link from "next/link";
-import { Empty, PageHead } from "@/components/site/ui";
 
-export const metadata = { title: "Daily reports | National County Sports Meet" };
+export const metadata = { title: "Daily reports | Liberia County Meet" };
 
 export default function DailyReportsPage() {
-  return <>
-    <PageHead title="Daily reports" lead="Matchday reports from the Ministry of Youth and Sports, published each evening once the meet opens on 5 December." />
-    <div className="wrap pg"><Empty title="The first report arrives on 5 December"><p>Until then, schedule changes and announcements are in the news.</p><Link className="btn btn-line-dark" href="/news">Read the news</Link></Empty></div>
-  </>;
+  return <section className="page-wrap"><div className="eyebrow">ORGANISER UPDATES</div><h1 className="page-title">Daily <em>reports.</em></h1><p className="intro-copy">Matchday reports from the Ministry of Youth and Sports will appear here once the meet opens on December 5.</p>
+    <div className="empty-state"><b>No daily reports yet.</b><p>For schedule changes and announcements, see the latest news.</p><Link className="plain-link" href="/news">Read the latest news →</Link></div>
+  </section>;
 }

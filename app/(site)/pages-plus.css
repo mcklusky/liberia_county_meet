@@ -1,0 +1,122 @@
+﻿/* Polish layer for the original public page designs (pages.css, theme.css, home.css).
+   Same layouts and markup; adds depth, glow, motion and nicer interaction states. */
+
+.pub {
+  --pp-shadow: 0 1px 2px #0b2a520a, 0 12px 32px -16px #0b2a5238;
+  --pp-shadow-hover: 0 2px 4px #0b2a520f, 0 26px 50px -22px #0b2a5259;
+  --pp-ease: cubic-bezier(.2, .7, .2, 1);
+}
+
+/* ---- Page header band: stadium photo + blue/red glow, like the home hero ---- */
+.pub .page-wrap > .eyebrow:first-child::before {
+  background:
+    radial-gradient(ellipse 45% 120% at 85% 0%, #2f6fd155, transparent 60%),
+    radial-gradient(ellipse 35% 100% at 0% 100%, #e0263a33, transparent 60%) !important;
+}
+.pub .page-wrap > .eyebrow:first-child::after {
+  content: ""; position: absolute; inset: 0 -100vmax; z-index: -1; pointer-events: none;
+  background: linear-gradient(180deg, #061a33d9, #061a33f5), url('/img/hero.jpg') center 35% / cover;
+  opacity: .55; -webkit-mask-image: linear-gradient(90deg, transparent 10%, #000 60%); mask-image: linear-gradient(90deg, transparent 10%, #000 60%);
+}
+.pub .page-wrap > .eyebrow:first-child + .page-title { animation: pp-rise .7s var(--pp-ease) both; }
+.pub .page-wrap > .eyebrow:first-child + .page-title + .intro-copy { animation: pp-rise .7s var(--pp-ease) .12s both; }
+
+/* ---- Cards: soft layered shadows, glow on hover ---- */
+.pub :is(.h-match, .county-card, .news-card, .h-story, .sport-card, .award-card, .competition-card, .panel, .lv-card, .prediction-row, .ticket-type, .hs-titles > div) {
+  box-shadow: var(--pp-shadow) !important;
+  border-color: #e6ecf4 !important;
+  transition: transform .25s var(--pp-ease), box-shadow .25s var(--pp-ease), border-color .25s;
+}
+.pub :is(.h-match, .county-card, .news-card, .h-story, .sport-card, .lv-card):hover {
+  transform: translateY(-4px) !important;
+  box-shadow: var(--pp-shadow-hover), 0 0 0 1px #c9d6e6 !important;
+}
+.pub .h-match { background: linear-gradient(180deg, #fff 60%, #f8fafd) !important; }
+.pub .h-match .county-mark, .pub .county-card .county-mark { transition: transform .35s var(--pp-ease); }
+.pub .h-match:hover .county-mark { transform: scale(1.08); }
+.pub .county-card:hover .county-mark { transform: scale(1.1) rotate(-6deg); }
+.pub .h-match.is-live { box-shadow: 0 0 0 2px #e0263a55, 0 18px 40px -18px #e0263a88 !important; }
+.pub .h-status-live { box-shadow: 0 0 0 0 #e0263a88; animation: pp-ping 1.8s infinite; }
+
+/* Staggered entrance for every card grid */
+.pub :is(.fixture-grid, .county-grid, .sports-grid, .award-grid, .h-news, .hs-titles, .lv-grid, .prediction-list, .fixture-list) > * { animation: pp-rise .55s var(--pp-ease) both; }
+.pub :is(.fixture-grid, .county-grid, .sports-grid, .award-grid, .h-news, .hs-titles, .lv-grid, .prediction-list, .fixture-list) > :nth-child(2) { animation-delay: 50ms; }
+.pub :is(.fixture-grid, .county-grid, .sports-grid, .award-grid, .h-news, .hs-titles, .lv-grid, .prediction-list, .fixture-list) > :nth-child(3) { animation-delay: 100ms; }
+.pub :is(.fixture-grid, .county-grid, .sports-grid, .award-grid, .h-news, .hs-titles, .lv-grid, .prediction-list, .fixture-list) > :nth-child(4) { animation-delay: 150ms; }
+.pub :is(.fixture-grid, .county-grid, .sports-grid, .award-grid, .h-news, .hs-titles, .lv-grid, .prediction-list, .fixture-list) > :nth-child(5) { animation-delay: 200ms; }
+.pub :is(.fixture-grid, .county-grid, .sports-grid, .award-grid, .h-news, .hs-titles, .lv-grid, .prediction-list, .fixture-list) > :nth-child(n+6) { animation-delay: 250ms; }
+
+/* ---- Filters and tabs: glass toolbar, gradient active pill ---- */
+.pub .page-toolbar { box-shadow: var(--pp-shadow); border-color: #e6ecf4 !important; background: #ffffffd9 !important; backdrop-filter: blur(12px); }
+.pub .page-toolbar :is(select, input):focus { box-shadow: 0 0 0 4px #1d5ba61f; }
+.pub .tab-row { box-shadow: var(--pp-shadow); }
+.pub .tab-button { transition: background .2s, color .2s, box-shadow .2s; cursor: pointer; }
+.pub .tab-button.active { background: linear-gradient(135deg, #0b2a52, #1d5ba6) !important; color: #fff !important; box-shadow: 0 10px 22px -10px #0b2a52cc !important; }
+
+/* ---- Tables: hover rows, qualifier marker, rounded wrapper ---- */
+.pub .panel.table-scroll { padding: 8px 12px !important; }
+.pub .standings tbody tr { transition: background .15s; }
+.pub .standings tbody tr:hover { background: linear-gradient(90deg, #f3f6fb, #fff) !important; }
+.pub .standings:not(.hs-table) tbody tr:nth-child(-n+2) td:first-child { box-shadow: inset 3px 0 0 #f2b544; }
+.pub .standings td:last-child b { background: linear-gradient(135deg, #0b2a52, #1d5ba6) !important; box-shadow: 0 6px 14px -8px #0b2a52cc; }
+
+/* ---- Feature panels: county profile, match centre, giving hero ---- */
+.pub :is(.county-profile-hero, .match-centre, .giving-hero) {
+  position: relative; overflow: hidden; isolation: isolate;
+  background: radial-gradient(ellipse 50% 90% at 90% 0%, #2f6fd166, transparent 60%), radial-gradient(ellipse 40% 80% at 0% 100%, #e0263a40, transparent 60%), linear-gradient(160deg, #0b2a52, #061a33) !important;
+  box-shadow: 0 30px 60px -28px #061a33cc !important;
+}
+.pub :is(.county-profile-hero, .match-centre) .county-mark { box-shadow: 0 14px 30px #0009 !important; animation: pp-pop .7s var(--pp-ease) both; }
+.pub .match-centre-teams > div:last-child .county-mark { animation-delay: .12s; }
+
+/* Season stats become tiles */
+.pub .stat-summary { display: grid !important; grid-template-columns: repeat(5, 1fr); gap: 8px !important; }
+.pub .stat-summary span { display: grid; justify-items: center; gap: 2px; padding: 14px 6px; border-radius: 14px; background: linear-gradient(180deg, #f6f8fc, #edf2f9); font-size: 12px; color: #5d6b80; }
+.pub .stat-summary b { font-size: 30px; line-height: 1; color: #0b2a52; }
+.pub .stat-summary span:last-child { background: linear-gradient(135deg, #0b2a52, #1d5ba6); color: #b9c9de; box-shadow: 0 12px 24px -14px #0b2a52cc; }
+.pub .stat-summary span:last-child b { color: #fff; }
+
+/* ---- Buttons: gradient + glow ---- */
+.pub :is(.button-lime, .button-dark) { border: 0 !important; transition: transform .2s, box-shadow .2s; }
+.pub .button-lime { background: linear-gradient(135deg, #e0263a, #ff5a3c) !important; color: #fff !important; box-shadow: 0 12px 28px -10px #e0263aaa; }
+.pub .button-dark { background: linear-gradient(135deg, #0b2a52, #1d5ba6) !important; color: #fff !important; box-shadow: 0 12px 28px -12px #0b2a52cc; }
+.pub :is(.button-lime, .button-dark):hover:not(:disabled) { transform: translateY(-2px); }
+
+/* ---- Small details ---- */
+.pub .empty-state { border: 1px dashed #c9d6e6 !important; background: linear-gradient(180deg, #fff, #f6f8fc) !important; }
+.pub .hs-partners span { box-shadow: var(--pp-shadow); transition: transform .2s; }
+.pub .hs-partners span:hover { transform: translateY(-2px); }
+.pub .award-placeholder { box-shadow: 0 10px 22px -10px #061a33cc; }
+
+@keyframes pp-rise { from { opacity: 0; transform: translateY(18px); } }
+@keyframes pp-pop { from { opacity: 0; transform: scale(.7); } }
+@keyframes pp-ping { 70% { box-shadow: 0 0 0 8px #e0263a00; } 100% { box-shadow: 0 0 0 0 #e0263a00; } }
+
+@media (max-width: 560px) {
+  .pub .stat-summary { gap: 4px !important; }
+  .pub .stat-summary span { padding: 10px 2px; font-size: 11px; }
+  .pub .stat-summary b { font-size: 24px; }
+}
+@media (hover: none) { .pub :is(.h-match, .county-card, .news-card, .h-story, .sport-card, .lv-card):hover { transform: none !important; } }
+@media (prefers-reduced-motion: reduce) { .pub *, .pub *::before, .pub *::after { animation: none !important; transition: none !important; } }
+.pub .county-profile-hero { margin-top: 28px; }
+
+/* Phones: fit the standings table (drop GF/GA, GD stays), swipe tabs, compact match cards. */
+@media (max-width: 640px) {
+  .pub .table-scroll .standings { width: 100%; min-width: 0; font-size: 14px !important; }
+  .pub .standings th, .pub .standings td { padding: 0 6px; text-align: center; }
+  .pub .standings th:nth-child(2), .pub .standings td:nth-child(2) { text-align: left; white-space: nowrap; }
+  .pub .standings td:nth-child(2) .county-mark { margin-right: 8px; }
+  .pub .standings:not(.hs-table) :is(th, td):is(:nth-child(7), :nth-child(8)) { display: none; }
+  .pub .table-scroll .hs-table { min-width: 560px; }
+  .pub .hs-table :is(th, td) { text-align: left; white-space: nowrap; }
+  .pub .panel.table-scroll { padding: 4px 0 !important; overflow-x: auto; }
+  .pub .tab-row { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+  .pub .tab-row::-webkit-scrollbar { display: none; }
+  .pub .tab-button { flex: none; min-height: 44px; }
+  .pub .h-match { padding: 14px 16px; }
+  .pub .h-match-teams { padding: 12px 0; gap: 6px; }
+  .pub .h-match-teams .county-mark { width: 38px; height: 38px; }
+  .pub .h-match-teams b { font-size: 14px; line-height: 1.2; }
+  .pub .h-match-foot { padding-top: 10px; }
+}

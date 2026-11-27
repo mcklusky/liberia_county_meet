@@ -1,14 +1,14 @@
 import Link from "next/link";
-import { PageHead } from "@/components/site/ui";
 import { news } from "@/lib/site-data";
 
-export const metadata = { title: "News | National County Sports Meet" };
+export const metadata = { title: "News | Liberia County Meet" };
 
 export default function NewsPage() {
-  return <>
-    <PageHead title="News" lead="Stories, schedule changes and announcements from the meet." />
-    <div className="wrap pg"><div className="news">{news.map((n, i) => <Link key={n.slug} href={`/news/${n.slug}`} className={`story${i === 0 ? " story-lead" : ""}`}>
-      <span className="story-cat">{n.category}</span><b>{n.title}</b><p>{n.summary}</p><time>{n.date}</time>
-    </Link>)}</div></div>
-  </>;
+  const [lead, ...rest] = news;
+  return <section className="page-wrap"><div className="eyebrow">OFF THE PITCH</div><h1 className="page-title">News & <em>announcements.</em></h1><p className="intro-copy">Stories, schedule changes and updates from the 2026/27 County Meet.</p>
+    <div className="h-news nw-grid">
+      <Link href={`/news/${lead.slug}`} className="h-story h-story-lead"><span className="h-tag">{lead.category}</span><b>{lead.title}</b><p className="nw-sum">{lead.summary}</p><time>{lead.date}</time></Link>
+      {rest.map((n) => <Link key={n.slug} href={`/news/${n.slug}`} className="h-story"><span className="h-tag">{n.category}</span><b>{n.title}</b><p className="nw-sum">{n.summary}</p><time>{n.date}</time></Link>)}
+    </div>
+  </section>;
 }
