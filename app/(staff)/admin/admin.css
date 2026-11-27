@@ -331,3 +331,12 @@
   .ov3-live>span:not(.chip),.ov3-live em{grid-column:2}
   .ov3-hero-main h1{font-size:18px}
 }
+
+/* Ticket price editor */
+.ticket-category-head, .ticket-price-row { display: grid; grid-template-columns: 1.6fr 1fr 1fr; gap: 12px; align-items: center; }
+.ticket-category-head { margin: 8px 0 6px; font-size: 12px; font-weight: 700; color: #5d6b80; }
+.ticket-price-row { padding: 10px 0; border-top: 1px solid #e6ecf4; }
+.ticket-price-row span { display: grid; }
+.ticket-price-row small { color: #5d6b80; font-size: 12px; }
+.ticket-price-row input { min-height: 42px; }
+.ticket-config-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 16px; font-size: 13px; color: #5d6b80; }

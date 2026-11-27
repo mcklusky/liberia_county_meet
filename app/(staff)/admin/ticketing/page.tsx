@@ -1,9 +1,18 @@
-import { TicketConfiguration } from "@/components/ticket-configuration";
+import { TicketPrices } from "@/components/ticket-prices";
+import { getFixtures } from "@/lib/data";
+import { requireArea } from "@/lib/session";
+import { TICKET_CATEGORIES, getTicketPrices } from "@/lib/ticketing/prices";
 
-export default function TicketAdminPage() {
-  return <div className="admin-main"><div className="admin-topline"><div><div className="eyebrow">TICKETING & ADMISSION</div><h1>Ticketing setup</h1><p className="intro-copy">Draft event capacities, ticket categories, sales windows and admission windows.</p></div></div>
-    <div className="admin-stats"><div className="admin-stat"><small>PAYMENT PROVIDER</small><b className="pending-value">Not selected</b></div><div className="admin-stat"><small>LIVE INVENTORY</small><b>—</b></div><div className="admin-stat"><small>PAID ORDERS</small><b>—</b></div><div className="admin-stat"><small>ISSUED TICKETS</small><b>—</b></div></div>
-    <div className="admin-notice"><b>Checkout disabled</b><span>Provider support for Liberia-based merchants, settlement, official currency, prices and refund terms still needs confirmation. Drafts do not create live inventory or take payment.</span></div>
-    <TicketConfiguration />
+export default async function TicketAdminPage() {
+  await requireArea("/admin");
+  const [fixtures, prices] = await Promise.all([getFixtures(), getTicketPrices()]);
+  const matches = fixtures.filter((f) => f.status === "scheduled" || f.status === "postponed").map((f) => ({
+    id: f.dbId!, label: `${f.home} vs ${f.away}, ${f.sport}, ${f.date}`, prices: prices[f.dbId!] ?? [],
+  }));
+  const priced = matches.filter((m) => m.prices.length).length;
+  return <div className="admin-main"><div className="admin-topline"><div><div className="eyebrow">TICKETING & ADMISSION</div><h1>Ticketing setup</h1><p className="intro-copy">Set the price and number of seats for each ticket category, match by match.</p></div></div>
+    <div className="admin-stats"><div className="admin-stat"><small>PAYMENT PROVIDER</small><b className="pending-value">Not selected</b></div><div className="admin-stat"><small>MATCHES WITH PRICES</small><b>{priced} of {matches.length}</b></div><div className="admin-stat"><small>CURRENCY</small><b>L$</b></div></div>
+    <div className="admin-notice"><b>Checkout is still off</b><span>Fans can see prices and build an order, but no payment is taken until a payment provider is connected.</span></div>
+    <TicketPrices matches={matches} categories={TICKET_CATEGORIES} />
   </div>;
 }
