@@ -9,5 +9,11 @@ function createPrismaClient() {
   return new PrismaClient({ adapter: new PrismaPg({ connectionString }) });
 }
 
-export const prisma = globalForPrisma.prisma ?? createPrismaClient();
-if (process.env.NODE_ENV !== "production") globalForPrisma.prisma = prisma;
+// Created on first use, not at import, so `next build` works without DATABASE_URL.
+export const prisma = new Proxy({} as PrismaClient, {
+  get: (_, key) => {
+    const client = (globalForPrisma.prisma ??= createPrismaClient());
+    const value = Reflect.get(client, key);
+    return typeof value === "function" ? value.bind(client) : value; // $transaction etc. need `this` = client
+  },
+});
