@@ -7,3 +7,6 @@ generated/
 .env.*.local
 coverage/
 dist/
+
+# Originals; the site uses sharpened copies in public/img/gallery
+/images/

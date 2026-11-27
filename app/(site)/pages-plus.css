@@ -188,3 +188,43 @@
 .pub .sport-card a { margin-top: 6px; font-weight: 700; color: #1d5ba6; }
 @media (max-width: 860px) { .pub .sports-grid { grid-template-columns: 1fr; } }
 .pub .medals td:nth-child(2) .county-mark { vertical-align: middle; margin-top: -3px; }
+
+/* ================= Photo gallery + viewer ================= */
+.pub .gal { display: grid; grid-template-columns: repeat(4, 1fr); grid-auto-rows: 190px; grid-auto-flow: dense; gap: 12px; }
+.pub .gal-item { position: relative; overflow: hidden; padding: 0; border: 0; border-radius: 18px; background: #0b2a52; cursor: zoom-in; box-shadow: var(--pp-shadow); }
+.pub .gal-item img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .6s var(--pp-ease), filter .4s; }
+.pub .gal-item span { position: absolute; left: 0; right: 0; bottom: 0; padding: 28px 14px 12px; text-align: left; color: #fff; font-size: 14px; font-weight: 600; background: linear-gradient(transparent, #061a33e6); transform: translateY(6px); opacity: .92; transition: transform .3s, opacity .3s; }
+.pub .gal-item:hover img { transform: scale(1.06); filter: saturate(1.15); }
+.pub .gal-item:hover span { transform: none; opacity: 1; }
+.pub .gal-item:focus-visible { outline: 3px solid #f2b544; outline-offset: 3px; }
+.pub .gal-0 { grid-column: span 2; grid-row: span 2; }
+.pub .gal-3, .pub .gal-6, .pub .gal-8 { grid-row: span 2; }
+.pub .gal-1, .pub .gal-4 { grid-column: span 2; }
+@media (max-width: 860px) { .pub .gal { grid-template-columns: repeat(2, 1fr); grid-auto-rows: 150px; } .pub .gal-1, .pub .gal-4 { grid-column: span 2; } }
+.pub .lb { width: 100vw; max-width: 100vw; height: 100vh; max-height: 100vh; margin: 0; padding: 0; border: 0; background: transparent; }
+.pub .lb::backdrop { background: #030b18f2; }
+.pub .lb[open] { display: grid; place-items: center; animation: pop-in .3s cubic-bezier(.2, .7, .2, 1); }
+.pub .lb figure { margin: 0; display: grid; gap: 12px; justify-items: center; max-width: min(1200px, 92vw); }
+.pub .lb img { max-width: 100%; max-height: 80vh; width: auto; height: auto; border-radius: 14px; box-shadow: 0 30px 80px -20px #000; }
+.pub .lb figcaption { display: flex; gap: 16px; color: #dfe5f3; font-size: 15px; }
+.pub .lb figcaption span { color: #93a8c4; }
+.pub .lb-x, .pub .lb-nav { position: fixed; display: grid; place-items: center; width: 52px; height: 52px; border: 0; border-radius: 50%; background: #ffffff1f; color: #fff; font-size: 32px; line-height: 1; cursor: pointer; backdrop-filter: blur(6px); transition: background .2s; }
+.pub .lb-x:hover, .pub .lb-nav:hover { background: #ffffff38; }
+.pub .lb-x { top: 18px; right: 18px; }
+.pub .lb-prev { left: 18px; top: 50%; transform: translateY(-50%); }
+.pub .lb-next { right: 18px; top: 50%; transform: translateY(-50%); }
+@media (max-width: 640px) { .pub .lb-nav { top: auto; bottom: 22px; transform: none; } }
+
+/* Home closing banner sits on the night-match photo */
+.pub .h-cta { background: linear-gradient(100deg, #061a33f0 30%, #061a3399), url('/img/gallery/night-match.jpg') center 40% / cover !important; }
+/* Seven-tile mosaic with no gaps (home): 4 columns x 3 rows, then 2 columns on phones. */
+.pub .gal:has(> :nth-child(7):last-child) { grid-template-areas: "a a b c" "a a d c" "e f g g"; grid-auto-rows: 200px; }
+.pub .gal:has(> :nth-child(7):last-child) > * { grid-column: auto; grid-row: auto; }
+.pub .gal:has(> :nth-child(7):last-child) > :nth-child(1) { grid-area: a; } .pub .gal:has(> :nth-child(7):last-child) > :nth-child(2) { grid-area: b; }
+.pub .gal:has(> :nth-child(7):last-child) > :nth-child(3) { grid-area: d; } .pub .gal:has(> :nth-child(7):last-child) > :nth-child(4) { grid-area: c; }
+.pub .gal:has(> :nth-child(7):last-child) > :nth-child(5) { grid-area: g; } .pub .gal:has(> :nth-child(7):last-child) > :nth-child(6) { grid-area: e; }
+.pub .gal:has(> :nth-child(7):last-child) > :nth-child(7) { grid-area: f; }
+@media (max-width: 860px) { .pub .gal:has(> :nth-child(7):last-child) { grid-template-areas: "a a" "b b" "d c" "e c" "g g" "f f"; grid-auto-rows: 160px; } }
+/* History grid (13 photos): plain even grid, no spans */
+.pub .gal:has(> :nth-child(8)) { grid-auto-flow: row; }
+.pub .gal:has(> :nth-child(8)) > * { grid-column: auto !important; grid-row: auto !important; }

@@ -9,6 +9,8 @@ import { givingRace, news, season, type County, type Fixture } from "@/lib/site-
 import type { StandingTeam } from "@/lib/standings";
 import { Pictogram } from "@/components/site/pictogram";
 import { MedalTable } from "@/components/site/medal-table";
+import { Gallery } from "@/components/site/gallery";
+import { photos } from "@/lib/gallery";
 
 const OPENING = new Date("2026-12-05T18:00:00Z"); // 6:00 PM Monrovia (GMT)
 
@@ -130,6 +132,12 @@ export function HomeView({ fixtures, counties, tables }: { fixtures: Fixture[]; 
         <Link className="h-btn h-btn-light" href="/giving-race">Support your county</Link>
         <small>Reported {givingRace.reported}</small>
       </div>
+    </section>
+
+    {/* GALLERY */}
+    <section className="h-section">
+      <header className="h-head"><div><span className="h-eyebrow">In pictures</span><h2>Moments from the meet</h2></div><Link className="h-link" href="/history#pictures">More photos →</Link></header>
+      <Gallery photos={photos.slice(0, 7)} />
     </section>
 
     {/* MEDAL TABLE */}
