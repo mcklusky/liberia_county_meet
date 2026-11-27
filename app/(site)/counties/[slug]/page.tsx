@@ -1,6 +1,8 @@
 import { notFound } from "next/navigation";
 import { CountyMark, FixtureCard } from "@/components/fixture-card";
 import { getCounty, getFixtures, getSquads, getStandings } from "@/lib/data";
+import { AdBanner } from "@/components/site/ad-banner";
+import { ads } from "@/lib/ads";
 
 export default async function CountyPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
@@ -21,7 +23,7 @@ export default async function CountyPage({ params }: { params: Promise<{ slug: s
     </div>
     <section className="county-squads"><div className="section-heading"><h2 className="section-title">Squads</h2></div>{squads.length ? <div className="squad-grid">{squads.map((s) => <div className="panel" key={s.sport}><div className="eyebrow">{s.sport.toUpperCase()}{s.manager && ` · MANAGER ${s.manager.toUpperCase()}`}</div><ol className="squad-list">{s.players.map((p) => <li key={p.jersey + p.name}><b>{p.jersey}</b><span>{p.name}</span><small>{p.position}</small></li>)}</ol></div>)}</div> : <p className="muted-note">No approved squads published yet.</p>}</section>
     <p className="notice">Squads and fixtures are provisional until confirmed by the organisers.</p>
-  </section>;
+  <AdBanner ad={ads.county} className="ad-inline" /></section>;
 }
 
 function ordinal(n: number) { return n + (["th", "st", "nd", "rd"][n % 100 > 10 && n % 100 < 14 ? 0 : n % 10] ?? "th"); }

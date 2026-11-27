@@ -1,5 +1,7 @@
 import Link from "next/link";
 import { news } from "@/lib/site-data";
+import { AdBanner } from "@/components/site/ad-banner";
+import { ads } from "@/lib/ads";
 
 export const metadata = { title: "News | Liberia County Meet" };
 
@@ -10,5 +12,5 @@ export default function NewsPage() {
       <Link href={`/news/${lead.slug}`} className="h-story h-story-lead"><span className="h-tag">{lead.category}</span><b>{lead.title}</b><p className="nw-sum">{lead.summary}</p><time>{lead.date}</time></Link>
       {rest.map((n) => <Link key={n.slug} href={`/news/${n.slug}`} className="h-story"><span className="h-tag">{n.category}</span><b>{n.title}</b><p className="nw-sum">{n.summary}</p><time>{n.date}</time></Link>)}
     </div>
-  </section>;
+  <AdBanner ad={ads.news} className="ad-inline" /></section>;
 }

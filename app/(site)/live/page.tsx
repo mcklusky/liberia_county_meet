@@ -3,6 +3,8 @@ import { AutoRefresh } from "@/components/auto-refresh";
 import { CountyMark, FixtureCard } from "@/components/fixture-card";
 import { getFixtures, getMatchEvents } from "@/lib/data";
 import { eventLabel } from "@/lib/scoring";
+import { AdBanner } from "@/components/site/ad-banner";
+import { ads } from "@/lib/ads";
 
 export const metadata = { title: "Live | Liberia County Meet" };
 const icon: Record<string, string> = { kickoff: "▶", goal: "⚽", yellow_card: "🟨", red_card: "🟥", substitution: "⇄", full_time: "■" };
@@ -24,5 +26,5 @@ export default async function LivePage() {
       : <div className="empty-state"><b>No matches are live right now.</b><p>When an official starts a match, the live score appears here automatically.</p></div>}
     {finals.length > 0 && <><div className="section-heading"><h2 className="section-title">Latest results</h2></div><div className="fixture-grid">{finals.map((f) => <FixtureCard key={f.id} fixture={f} />)}</div></>}
     {next.length > 0 && <><div className="section-heading"><h2 className="section-title">Coming up</h2><Link className="plain-link" href="/fixtures">Full schedule →</Link></div><div className="fixture-grid">{next.map((f) => <FixtureCard key={f.id} fixture={f} />)}</div></>}
-  </section>;
+  <AdBanner ad={ads.live} className="ad-inline" /></section>;
 }

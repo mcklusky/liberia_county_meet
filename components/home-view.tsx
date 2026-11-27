@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { CountyMark } from "@/components/fixture-card";
 import { AdBanner } from "@/components/site/ad-banner";
+import { ads } from "@/lib/ads";
 import { givingRace, news, season, type County, type Fixture } from "@/lib/site-data";
 import type { StandingTeam } from "@/lib/standings";
 
@@ -104,7 +105,7 @@ export function HomeView({ fixtures, counties, tables }: { fixtures: Fixture[]; 
       <p className="h-note">{season.notice}</p>
     </section>
 
-    <div className="h-ad-wrap"><AdBanner /></div>
+    <div className="h-ad-wrap"><AdBanner ad={ads.home} /></div>
 
     {/* STANDINGS + GIVING */}
     <section className="h-section h-split">
