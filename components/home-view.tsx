@@ -15,31 +15,34 @@ export function HomeView({ fixtures, counties, tables }: { fixtures: Fixture[]; 
   const isLive = next?.status === "live";
 
   return <div className="home">
-    <section className="hero">
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img className="hero-photo" src="/img/hero.jpg" alt="" />
-      <div className="hero-stripes" aria-hidden="true">{Array.from({ length: 11 }, (_, i) => <span key={i} style={{ "--i": i } as React.CSSProperties} />)}</div>
-      <div className="hero-in">
-        <div className="hero-canton">
-          <svg className="hero-star" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 1.5 2.9 7.1 7.6.5-5.9 4.9 1.9 7.5L12 17.4l-6.5 4.1 1.9-7.5-5.9-4.9 7.6-.5Z" /></svg>
-          <h1>Fifteen counties play for one&nbsp;flag</h1>
-          <p>The 2026/27 National County Sports Meet kicks off on 5 December. Football, basketball and kickball, county against county, across Liberia.</p>
-          <Countdown to={OPENING} />
-          <div className="hero-actions">
-            <Link className="btn btn-red" href="/tickets">Get tickets</Link>
-            <Link className="btn btn-line" href="/fixtures">See all matches</Link>
+    <section className="h-hero">
+      <div className="h-hero-bg" aria-hidden="true" />
+      <div className="h-hero-inner">
+        <div className="h-hero-copy">
+          <span className="h-chip"><span className="h-dot" /> 2026/27 Season · Opens Dec 5</span>
+          <h1>15 counties.<br /><span>One heartbeat.</span></h1>
+          <p>Football, basketball and kickball bring every corner of Liberia together. Follow every match, every table and every county.</p>
+          <div className="h-actions">
+            <Link className="h-btn h-btn-primary" href="/tickets">Get tickets</Link>
+            <Link className="h-btn h-btn-ghost" href="/fixtures">View fixtures →</Link>
           </div>
+          <Countdown to={OPENING} />
         </div>
 
-        {next && <Link className={`nx${isLive ? " is-live" : ""}`} href={`/fixtures/${next.id}`}>
-          <span className="nx-label">{isLive ? <><i className="dot" />Live now</> : "Opening match"}</span>
-          <div className="nx-teams">
-            <div className="nx-side nx-home"><Kit county={next.home} size={84} /><b>{next.home}</b></div>
-            <div className="nx-mid">{isLive ? <strong>{next.homeScore}<i>–</i>{next.awayScore}</strong> : <><strong>{next.time}</strong><span>{fmtDay(next.date)}</span></>}</div>
-            <div className="nx-side nx-away"><Kit county={next.away} size={84} /><b>{next.away}</b></div>
+        {next && <Link className="h-next" href={`/fixtures/${next.id}`}>
+          <div className="h-next-head"><span className="h-live-label">{isLive ? "● Live now" : "Up next"}</span><span>{next.sport} · Group {next.group}</span></div>
+          <div className="h-next-teams">
+            <div><Flag name={next.home} size={84} /><b>{next.home}</b></div>
+            <div className="h-next-mid">{isLive ? <><strong>{next.homeScore} – {next.awayScore}</strong><small>In progress</small></> : <><strong>{next.time}</strong><small>{fmtDay(next.date)}</small></>}</div>
+            <div><Flag name={next.away} size={84} /><b>{next.away}</b></div>
           </div>
-          <span className="nx-foot">{next.sport}, Group {next.group}<span>{next.venue}</span></span>
+          <div className="h-next-foot"><span>📍 {next.venue}, {next.city}</span><span className="h-arrow">Match centre →</span></div>
         </Link>}
+      </div>
+
+      <div className="h-stats">
+        {[["15", "Counties"], ["3", "Sports"], ["4", "Groups"], [String(fixtures.length), "Fixtures announced"]].map(([n, l]) =>
+          <div key={l}><b>{n}</b><span>{l}</span></div>)}
       </div>
     </section>
 
