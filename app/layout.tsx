@@ -9,7 +9,7 @@ import "./mobile.css";
 
 export const metadata: Metadata = {
   title: "National County Sports Meet | 2026/27",
-  description: "Fixtures, results, standings and stories from the Liberia National Counties Meet.",
+  description: "Fixtures, results, standings and stories from the National County Sports Meet in Liberia.",
 };
 
 // Shared document shell only. The public site and the staff workspace each have their own layout:

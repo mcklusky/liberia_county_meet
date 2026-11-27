@@ -428,3 +428,11 @@ html,body{overflow-x:clip}
 .hs-partners span{padding:10px 16px;border-radius:999px;background:#fff;border:1px solid var(--line);font-size:14px;font-weight:500;color:#3b4a60}
 @media(max-width:900px){.nw-grid{grid-template-columns:1fr 1fr}.gv-grid{grid-template-columns:1fr}}
 @media(max-width:600px){.nw-grid{grid-template-columns:1fr}}
+
+/* Players page award cards: avatar on the left, award / name / county stacked on the right. */
+.award-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px;margin-top:28px}
+.page-wrap .award-card{display:grid;grid-template-columns:56px 1fr;grid-template-rows:auto auto auto;column-gap:16px;row-gap:2px;align-items:center;padding:18px 20px}
+.award-placeholder{grid-row:1/4;display:grid;place-items:center;width:56px;height:56px;border-radius:50%;background:linear-gradient(140deg,var(--n8,#0b2a52),#061a33);color:#fff;font-weight:700;font-size:18px;letter-spacing:.04em}
+.award-card small{font-size:11px;font-weight:700;letter-spacing:.1em;color:var(--r,#e0263a)}
+.award-card b{font-size:17px;color:var(--n8,#0b2a52)}
+.award-card span{font-size:14px;color:var(--mut,#64748b)}

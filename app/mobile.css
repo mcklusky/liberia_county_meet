@@ -31,6 +31,9 @@
   .standings td:nth-child(2) .county-mark { margin-right: 8px; vertical-align: middle; }
   .standings th:nth-child(7), .standings td:nth-child(7), .standings th:nth-child(8), .standings td:nth-child(8) { display: none; }
   .standings td { height: 52px; }
+  /* History champions table shares .standings but has 4 wide columns: keep them and swipe instead. */
+  .table-scroll .hs-table { min-width: 560px; }
+  .hs-table th:nth-child(n), .hs-table td:nth-child(n) { display: table-cell; text-align: left; white-space: nowrap; }
   .standings td:last-child b { min-width: 30px; height: 28px; }
 
   /* Group tabs and other pill rows swipe sideways instead of wrapping or clipping. */

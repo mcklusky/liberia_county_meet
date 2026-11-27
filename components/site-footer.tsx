@@ -11,7 +11,7 @@ export function SiteFooter() {
   return <footer className="f">
     <div className="f-inner">
       <div className="f-brand">
-        <Link className="site-brand" href="/" aria-label="Liberia National Counties Meet home"><Logo size={46} onDark /></Link>
+        <Link className="site-brand" href="/" aria-label="National County Sports Meet home"><Logo size={46} onDark /></Link>
         <p>Football, basketball and kickball bring Liberia&apos;s 15 counties together on one national stage.</p>
         <Link className="h-btn h-btn-primary f-cta" href="/tickets">Get tickets</Link>
       </div>

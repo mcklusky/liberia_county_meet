@@ -20,7 +20,7 @@ export function SiteHeader() {
   return <>
     <div className="top-strip"><span className="pulse-dot" /> 2026/27 MEET OPENS DECEMBER 5 <Link href="/fixtures">See the schedule <span aria-hidden="true">→</span></Link></div>
     <header className="site-header">
-      <Link className="site-brand" href="/" aria-label="Liberia National Counties Meet home"><Logo size={42} /></Link>
+      <Link className="site-brand" href="/" aria-label="National County Sports Meet home"><Logo size={42} /></Link>
       <nav className="desktop-nav" aria-label="Main navigation">{links.map(([name, href]) => <Link href={href} key={href} aria-current={active(href) ? "page" : undefined}>{name}</Link>)}</nav>
       <details className="desktop-more" ref={moreMenu}><summary>More</summary><nav aria-label="More pages">{moreLinks.map(([name, href]) => <Link href={href} key={href} aria-current={active(href) ? "page" : undefined}>{name}</Link>)}</nav></details>
       <Link className="donate-cta" href="/tickets">Tickets <span aria-hidden="true">→</span></Link>
