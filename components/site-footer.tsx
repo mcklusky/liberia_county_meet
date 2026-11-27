@@ -8,7 +8,7 @@ const columns: [string, [string, string][]][] = [
 
 export function SiteFooter() {
   return <footer className="ft">
-    <div className="ft-flag" aria-hidden="true"><span /><span /><span /><span /><span /><span /><span /><span /><span /><span /><span /></div>
+    <div className="ft-flag" aria-hidden="true" />
     <div className="ft-in">
       <div className="ft-brand">
         {/* eslint-disable-next-line @next/next/no-img-element */}

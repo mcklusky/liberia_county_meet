@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { CountyMark } from "@/components/fixture-card";
+import { AdBanner } from "@/components/site/ad-banner";
 import { givingRace, news, season, type County, type Fixture } from "@/lib/site-data";
 import type { StandingTeam } from "@/lib/standings";
 
@@ -102,6 +103,8 @@ export function HomeView({ fixtures, counties, tables }: { fixtures: Fixture[]; 
       <div className="h-matches">{upcoming.map((f) => <MatchRow fixture={f} key={f.id} />)}</div>
       <p className="h-note">{season.notice}</p>
     </section>
+
+    <div className="h-ad-wrap"><AdBanner /></div>
 
     {/* STANDINGS + GIVING */}
     <section className="h-section h-split">
