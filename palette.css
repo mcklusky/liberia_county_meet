@@ -1,0 +1,8 @@
+/* Red, white, and blue palette for the browser prototype. */
+:root{--ink:#123d7a;--paper:#fff;--muted:#718098;--lime:#d92332;--line:#e1e7f0;--green:#1d5ba6}
+body{background:#fff;color:#17243a}.announcement{background:#123d7a;color:#fff}.announcement a{color:#fff}.announcement-dot,.live-dot{background:#d92332}
+.brand-mark span{color:#d92332}.hero h1 em,.section-heading h2 em{color:#123d7a}.button-lime{background:#d92332;color:#fff}.button-lime:hover{background:#b91d2a}
+.ticker{background:#123d7a;color:#fff}.ticker>i{background:#ffffff66}.live-pill{background:#d92332;color:#fff}.live-tag{color:#d92332}
+.rank-up,.table-crest,.mini-crest{background:#eaf1fb;color:#123d7a}.county-item:hover{border-color:#1d5ba6}.county-arrow,.news-card span,.giving-link{color:#123d7a}
+.tickets-panel{background:#123d7a;color:#fff}.giving-race-card{background:#123d7a}.giving-race-card .eyebrow{color:#dfeaff}.upcoming-label{color:#123d7a;background:#eaf1fb}
+footer{background:#102f5c;color:#fff}.footer-brand{color:#fff}.admin-entry{color:#fff}

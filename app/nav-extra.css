@@ -1,0 +1,2 @@
+.desktop-more{position:relative;font-size:13px;color:#62675e}.desktop-more summary{cursor:pointer;list-style:none}.desktop-more summary::-webkit-details-marker{display:none}.desktop-more summary:after{content:"⌄";margin-left:5px}.desktop-more nav{position:absolute;right:0;top:24px;z-index:8;min-width:145px;padding:6px;background:#fff;box-shadow:0 8px 22px #0002;border:1px solid var(--line)}.desktop-more nav a{display:block;padding:9px;font-size:12px}.desktop-more nav a:hover{background:#f3f4ec}
+@media(max-width:650px){.desktop-more{display:none}}

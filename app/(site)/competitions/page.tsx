@@ -1,0 +1,4 @@
+import Link from "next/link";
+import { season } from "@/lib/site-data";
+
+export default function CompetitionsPage(){return <section className="page-wrap"><div className="eyebrow">LIBERIA · 2026 / 27</div><h1 className="page-title">One meet. <em>Fifteen counties.</em></h1><p className="intro-copy">The National County Sports Meet brings county teams together in football, basketball and kickball.</p><div className="competition-card"><div><span className="pill">SCHEDULE PROVISIONAL</span><h2>{season.name}</h2><p>Opening day: {season.opens}</p><p>Four groups · Group stage format</p><p>Organiser and operational permissions are pending confirmation for this prototype.</p></div><Link className="button-lime" href="/fixtures">View fixtures ↗</Link></div><p className="notice">Season, sports and fixture information follow the public meet site as of November 27, 2026.</p></section>}

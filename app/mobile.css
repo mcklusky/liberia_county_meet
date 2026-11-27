@@ -1,0 +1,54 @@
+/* Phone layer for the public site. Loaded last so it wins over the older layered sheets; phones only. */
+@media (max-width: 640px) {
+  html { -webkit-text-size-adjust: 100%; }
+  a, button, summary { -webkit-tap-highlight-color: transparent; }
+
+  /* Top strip: one line, not two. */
+  .top-strip { flex-wrap: nowrap; white-space: nowrap; justify-content: center; gap: 8px; min-height: 0; height: auto; padding: 7px 12px; font-size: 11px; letter-spacing: .04em; }
+  .top-strip a { padding: 3px 10px; font-size: 11px; }
+
+  /* Header stays reachable while scrolling. */
+  .site-header { position: sticky; top: 0; z-index: 40; height: 60px; padding-inline: 16px; }
+
+  /* Tighter vertical rhythm. */
+  .section { padding-top: 44px; padding-bottom: 44px; }
+
+  /* Match cards: compact so 2–3 fit per screen instead of 1. */
+  .h-match { padding: 14px 16px; border-radius: 18px; }
+  .h-match-top, .h-match-foot { font-size: 12px; }
+  .h-match-teams { padding: 12px 0; gap: 6px; }
+  .h-match-teams > div { gap: 6px; }
+  .h-match-teams .county-mark { width: 38px; height: 38px; }
+  .h-match-teams b { font-size: 14px; line-height: 1.2; }
+  .h-match-foot { padding-top: 10px; }
+  .fixture-grid, .h-matches { gap: 10px; }
+
+  /* Standings: drop GF/GA (GD still shows) so every other column fits without sideways scrolling. */
+  .panel.table-scroll { padding: 4px 0; overflow-x: auto; }
+  .table-scroll .standings { width: 100%; min-width: 0; font-size: 14px !important; }
+  .standings th, .standings td { padding: 0 6px; text-align: center; }
+  .standings th:nth-child(2), .standings td:nth-child(2) { text-align: left; white-space: nowrap; }
+  .standings td:nth-child(2) .county-mark { margin-right: 8px; vertical-align: middle; }
+  .standings th:nth-child(7), .standings td:nth-child(7), .standings th:nth-child(8), .standings td:nth-child(8) { display: none; }
+  .standings td { height: 52px; }
+  .standings td:last-child b { min-width: 30px; height: 28px; }
+
+  /* Group tabs and other pill rows swipe sideways instead of wrapping or clipping. */
+  .tab-row { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; scroll-snap-type: x proximity; }
+  .tab-row::-webkit-scrollbar { display: none; }
+  .tab-button { flex: none; scroll-snap-align: start; min-height: 44px; }
+
+  /* Floating glass tab bar. */
+  body:has(.mobile-tab-bar) { padding-bottom: calc(88px + env(safe-area-inset-bottom)); }
+  .mobile-tab-bar { left: 12px; right: 12px; bottom: calc(10px + env(safe-area-inset-bottom)); padding: 6px; border: 1px solid #ffffff99; border-radius: 22px; background: #ffffffd9; box-shadow: 0 12px 32px -10px #0b2a5240, 0 2px 6px #0b2a5214; }
+  .mobile-tab-bar a { min-height: 52px; border-radius: 16px; font-size: 11px; transition: background .2s, color .2s; }
+  .mobile-tab-bar a.active { background: #e0263a14; }
+  .mobile-tab-bar a.active:before { display: none; }
+
+  /* Touch feedback replaces hover lift. */
+  .h-match:active, .news-card:active, .county-card:active, .mobile-tab-bar a:active { transform: scale(.97); }
+}
+
+@media (hover: none) {
+  .h-match:hover, .fixture-card:hover, .news-card:hover, .county-card:hover, .next-match:hover { transform: none; box-shadow: none; }
+}

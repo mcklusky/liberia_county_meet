@@ -1,0 +1,506 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum CompetitionStatus {
+  draft
+  published
+  active
+  completed
+  archived
+}
+
+enum RosterStatus {
+  draft
+  submitted
+  under_review
+  approved
+  rejected
+  withdrawn
+}
+
+enum FixtureStatus {
+  scheduled
+  ready
+  live
+  paused
+  intermission
+  completed
+  result_submitted
+  approved
+  postponed
+  cancelled
+  abandoned
+  disputed
+}
+
+enum ResultStatus {
+  draft
+  submitted
+  approved
+  disputed
+  voided
+}
+
+enum OrderStatus {
+  pending
+  awaiting_payment
+  paid
+  partially_refunded
+  refunded
+  cancelled
+  expired
+}
+
+enum PaymentStatus {
+  initiated
+  pending
+  succeeded
+  failed
+  reversed
+  refunded
+  unknown
+}
+
+enum TicketStatus {
+  issued
+  used
+  cancelled
+  refunded
+  voided
+  expired
+}
+
+enum TicketScanStatus {
+  accepted
+  already_used
+  invalid
+  cancelled
+  refunded
+  wrong_event
+  offline_unverified
+}
+
+model User {
+  id          String           @id @default(uuid()) @db.Uuid
+  email       String           @unique
+  name        String?
+  phone       String?
+  passwordHash String?
+  lastLoginAt DateTime?
+  isActive    Boolean          @default(true)
+  roles       RoleAssignment[]
+  auditEvents AuditEvent[]
+  matchAssignments MatchAssignment[]
+  authoredAnnouncements Announcement[]
+  createdAt   DateTime         @default(now())
+  updatedAt   DateTime         @updatedAt
+}
+
+model Organization {
+  id           String        @id @default(uuid()) @db.Uuid
+  name         String
+  slug         String        @unique
+  competitions Competition[]
+  roles        RoleAssignment[]
+  createdAt    DateTime      @default(now())
+}
+
+model RoleAssignment {
+  id             String        @id @default(uuid()) @db.Uuid
+  userId         String        @db.Uuid
+  organizationId String?       @db.Uuid
+  competitionId  String?       @db.Uuid
+  countyId       String?       @db.Uuid
+  role           String
+  user           User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+  organization   Organization? @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  competition    Competition?  @relation(fields: [competitionId], references: [id], onDelete: Cascade)
+  county         County?       @relation(fields: [countyId], references: [id], onDelete: Cascade)
+  createdAt      DateTime      @default(now())
+  @@index([userId, role])
+  @@index([competitionId, countyId])
+}
+
+model County {
+  id         String           @id @default(uuid()) @db.Uuid
+  name       String           @unique
+  slug       String           @unique
+  code       String?          @unique
+  flagUrl    String?
+  groupCode  String?
+  teams      Team[]
+  roles      RoleAssignment[]
+  createdAt  DateTime         @default(now())
+  updatedAt  DateTime         @updatedAt
+}
+
+model Competition {
+  id             String             @id @default(uuid()) @db.Uuid
+  organizationId String             @db.Uuid
+  name           String
+  slug           String             @unique
+  season         String
+  status         CompetitionStatus  @default(draft)
+  timezone       String             @default("Africa/Monrovia")
+  startDate      DateTime?
+  endDate        DateTime?
+  organization   Organization       @relation(fields: [organizationId], references: [id])
+  roles          RoleAssignment[]
+  sports         CompetitionSport[]
+  teams          Team[]
+  stages         Stage[]
+  venues         Venue[]
+  fixtures       Fixture[]
+  ticketedEvents TicketedEvent[]
+  announcements Announcement[]
+  createdAt      DateTime           @default(now())
+  updatedAt      DateTime           @updatedAt
+  @@index([status, startDate])
+}
+
+model Sport {
+  id           String             @id @default(uuid()) @db.Uuid
+  name         String             @unique
+  slug         String             @unique
+  competitions CompetitionSport[]
+  divisions    Division[]
+  teams        Team[]
+  fixtures     Fixture[]
+}
+
+model CompetitionSport {
+  competitionId String      @db.Uuid
+  sportId       String      @db.Uuid
+  ruleset       Json?
+  competition   Competition @relation(fields: [competitionId], references: [id], onDelete: Cascade)
+  sport         Sport       @relation(fields: [sportId], references: [id])
+  @@id([competitionId, sportId])
+}
+
+model Division {
+  id        String @id @default(uuid()) @db.Uuid
+  sportId   String @db.Uuid
+  name      String
+  ageBand   String?
+  sport     Sport  @relation(fields: [sportId], references: [id])
+  teams     Team[]
+  fixtures  Fixture[]
+  @@unique([sportId, name])
+}
+
+model Venue {
+  id             String       @id @default(uuid()) @db.Uuid
+  competitionId  String       @db.Uuid
+  name           String
+  city           String
+  address        String?
+  capacity       Int?
+  competition    Competition  @relation(fields: [competitionId], references: [id], onDelete: Cascade)
+  fixtures       Fixture[]
+  ticketedEvents TicketedEvent[]
+  devices ScannerDevice[]
+  @@unique([competitionId, name])
+}
+
+model Team {
+  id             String       @id @default(uuid()) @db.Uuid
+  competitionId  String       @db.Uuid
+  countyId       String       @db.Uuid
+  sportId        String       @db.Uuid
+  divisionId     String?      @db.Uuid
+  name           String
+  rosterStatus   RosterStatus @default(draft)
+  rosterVersion  Int          @default(1)
+  approvedRosterVersion Int?
+  managerName    String?
+  rosterReviewNote String?
+  rosterChangeReason String?
+  rosterSubmittedAt DateTime?
+  competition    Competition  @relation(fields: [competitionId], references: [id], onDelete: Cascade)
+  county         County       @relation(fields: [countyId], references: [id])
+  sport          Sport        @relation(fields: [sportId], references: [id])
+  division       Division?    @relation(fields: [divisionId], references: [id])
+  roster         RosterEntry[]
+  homeFixtures   Fixture[]    @relation("HomeTeam")
+  awayFixtures   Fixture[]    @relation("AwayTeam")
+  @@unique([competitionId, countyId, sportId, divisionId])
+  @@index([competitionId, rosterStatus])
+}
+
+model Participant {
+  id             String        @id @default(uuid()) @db.Uuid
+  publicName     String
+  dateOfBirth    DateTime?
+  eligibilityRef String?
+  privateData    Json?
+  rosterEntries  RosterEntry[]
+  createdAt      DateTime      @default(now())
+  updatedAt      DateTime      @updatedAt
+}
+
+model RosterEntry {
+  id             String      @id @default(uuid()) @db.Uuid
+  teamId         String      @db.Uuid
+  participantId  String      @db.Uuid
+  jerseyNumber   String?
+  position       String?
+  status         RosterStatus @default(submitted)
+  version        Int         @default(1)
+  reviewNote     String?
+  team           Team        @relation(fields: [teamId], references: [id], onDelete: Cascade)
+  participant    Participant @relation(fields: [participantId], references: [id])
+  createdAt      DateTime    @default(now())
+  @@unique([teamId, participantId, version])
+  @@index([teamId, status])
+}
+
+model Stage {
+  id             String      @id @default(uuid()) @db.Uuid
+  competitionId  String      @db.Uuid
+  name           String
+  stageType      String
+  sortOrder      Int         @default(0)
+  competition    Competition @relation(fields: [competitionId], references: [id], onDelete: Cascade)
+  groups         Group[]
+  fixtures       Fixture[]
+  @@unique([competitionId, name])
+}
+
+model Group {
+  id       String   @id @default(uuid()) @db.Uuid
+  stageId  String   @db.Uuid
+  code     String
+  name     String
+  stage    Stage    @relation(fields: [stageId], references: [id], onDelete: Cascade)
+  fixtures Fixture[]
+  @@unique([stageId, code])
+}
+
+model Fixture {
+  id              String        @id @default(uuid()) @db.Uuid
+  competitionId   String        @db.Uuid
+  sportId         String        @db.Uuid
+  divisionId      String?       @db.Uuid
+  stageId         String        @db.Uuid
+  groupId         String?       @db.Uuid
+  venueId         String        @db.Uuid
+  homeTeamId      String        @db.Uuid
+  awayTeamId      String        @db.Uuid
+  scheduledAt     DateTime
+  timeConfirmed   Boolean       @default(true)
+  slug            String?       @unique
+  status          FixtureStatus @default(scheduled)
+  version         Int           @default(1)
+  homeScore       Int           @default(0)
+  awayScore       Int           @default(0)
+  competition     Competition   @relation(fields: [competitionId], references: [id], onDelete: Cascade)
+  sport           Sport         @relation(fields: [sportId], references: [id])
+  division        Division?     @relation(fields: [divisionId], references: [id])
+  stage           Stage         @relation(fields: [stageId], references: [id])
+  group           Group?        @relation(fields: [groupId], references: [id])
+  venue           Venue         @relation(fields: [venueId], references: [id])
+  homeTeam        Team          @relation("HomeTeam", fields: [homeTeamId], references: [id])
+  awayTeam        Team          @relation("AwayTeam", fields: [awayTeamId], references: [id])
+  events          MatchEvent[]
+  result          Result?
+  ticketedEvents  TicketedEvent[]
+  assignments     MatchAssignment[]
+  createdAt       DateTime      @default(now())
+  updatedAt       DateTime      @updatedAt
+  @@index([competitionId, scheduledAt, status])
+  @@index([venueId, scheduledAt])
+}
+
+model MatchEvent {
+  id              String   @id @default(uuid()) @db.Uuid
+  fixtureId       String   @db.Uuid
+  sequence        Int
+  clientEventId   String
+  eventType       String
+  teamId          String?  @db.Uuid
+  participantId   String?  @db.Uuid
+  period          String?
+  matchClock      String?
+  payload         Json?
+  correctionOfId  String?  @db.Uuid
+  correctionReason String?
+  actorUserId     String?  @db.Uuid
+  occurredAt      DateTime @default(now())
+  fixture         Fixture  @relation(fields: [fixtureId], references: [id], onDelete: Cascade)
+  @@unique([fixtureId, sequence])
+  @@unique([fixtureId, clientEventId])
+  @@index([fixtureId, occurredAt])
+}
+
+model MatchAssignment {
+  id         String   @id @default(uuid()) @db.Uuid
+  fixtureId  String   @db.Uuid
+  userId     String   @db.Uuid
+  duty       String
+  checkedInAt DateTime?
+  fixture    Fixture  @relation(fields: [fixtureId], references: [id], onDelete: Cascade)
+  user       User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  @@unique([fixtureId, userId, duty])
+}
+
+model Announcement {
+  id             String      @id @default(uuid()) @db.Uuid
+  competitionId  String      @db.Uuid
+  authorId       String?     @db.Uuid
+  title          String
+  body           String
+  publishedAt    DateTime?
+  competition    Competition @relation(fields: [competitionId], references: [id], onDelete: Cascade)
+  author         User?       @relation(fields: [authorId], references: [id])
+  createdAt      DateTime    @default(now())
+  updatedAt      DateTime    @updatedAt
+}
+
+model Result {
+  id           String       @id @default(uuid()) @db.Uuid
+  fixtureId    String       @unique @db.Uuid
+  homeScore    Int
+  awayScore    Int
+  status       ResultStatus @default(submitted)
+  submittedBy  String?      @db.Uuid
+  reviewedBy   String?      @db.Uuid
+  reviewNote   String?
+  submittedAt  DateTime     @default(now())
+  reviewedAt   DateTime?
+  fixture      Fixture      @relation(fields: [fixtureId], references: [id], onDelete: Cascade)
+}
+
+model TicketedEvent {
+  id             String       @id @default(uuid()) @db.Uuid
+  competitionId  String       @db.Uuid
+  fixtureId      String?      @db.Uuid
+  venueId        String       @db.Uuid
+  name           String
+  currency       String
+  salesStart     DateTime?
+  salesEnd       DateTime?
+  admissionStart DateTime?
+  competition    Competition  @relation(fields: [competitionId], references: [id], onDelete: Cascade)
+  fixture        Fixture?     @relation(fields: [fixtureId], references: [id])
+  venue          Venue        @relation(fields: [venueId], references: [id])
+  ticketTypes    TicketType[]
+  orders         Order[]
+}
+
+model TicketType {
+  id             String       @id @default(uuid()) @db.Uuid
+  eventId        String       @db.Uuid
+  name           String
+  priceMinor     BigInt
+  capacity       Int
+  sold           Int          @default(0)
+  salesStart     DateTime?
+  salesEnd       DateTime?
+  event          TicketedEvent @relation(fields: [eventId], references: [id], onDelete: Cascade)
+  orderLines     OrderLine[]
+  @@unique([eventId, name])
+}
+
+model Order {
+  id               String       @id @default(uuid()) @db.Uuid
+  eventId          String       @db.Uuid
+  publicReference String       @unique
+  status           OrderStatus @default(pending)
+  currency         String
+  subtotalMinor    BigInt
+  feeMinor         BigInt       @default(0)
+  totalMinor       BigInt
+  purchaserEmail   String
+  purchaserPhone   String?
+  idempotencyKey   String       @unique
+  reservationUntil DateTime?
+  event            TicketedEvent @relation(fields: [eventId], references: [id])
+  lines            OrderLine[]
+  payments         PaymentAttempt[]
+  createdAt        DateTime     @default(now())
+  updatedAt        DateTime     @updatedAt
+}
+
+model OrderLine {
+  id             String     @id @default(uuid()) @db.Uuid
+  orderId        String     @db.Uuid
+  ticketTypeId   String     @db.Uuid
+  quantity       Int
+  unitPriceMinor BigInt
+  description    String
+  order          Order      @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  ticketType     TicketType @relation(fields: [ticketTypeId], references: [id])
+  tickets        Ticket[]
+}
+
+model PaymentAttempt {
+  id                      String        @id @default(uuid()) @db.Uuid
+  orderId                 String        @db.Uuid
+  provider                String
+  providerTransactionId   String?
+  amountMinor             BigInt
+  currency                String
+  status                  PaymentStatus @default(initiated)
+  idempotencyKey          String        @unique
+  providerPayload         Json?
+  order                   Order         @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  createdAt               DateTime      @default(now())
+  updatedAt               DateTime      @updatedAt
+  @@unique([provider, providerTransactionId])
+}
+
+model Ticket {
+  id             String       @id @default(uuid()) @db.Uuid
+  orderLineId    String       @db.Uuid
+  publicCode     String       @unique
+  tokenHash      String       @unique
+  status         TicketStatus @default(issued)
+  issuedAt       DateTime     @default(now())
+  orderLine      OrderLine    @relation(fields: [orderLineId], references: [id], onDelete: Cascade)
+  scans          TicketScan[]
+}
+
+model ScannerDevice {
+  id          String       @id @default(uuid()) @db.Uuid
+  name        String
+  venueId     String       @db.Uuid
+  entrance    String
+  isActive    Boolean      @default(true)
+  scans       TicketScan[]
+  venue       Venue        @relation(fields: [venueId], references: [id], onDelete: Cascade)
+  createdAt   DateTime     @default(now())
+}
+
+model TicketScan {
+  id          String          @id @default(uuid()) @db.Uuid
+  ticketId    String          @db.Uuid
+  deviceId    String          @db.Uuid
+  status      TicketScanStatus
+  sequence    BigInt?
+  scannedAt   DateTime        @default(now())
+  ticket      Ticket          @relation(fields: [ticketId], references: [id])
+  device      ScannerDevice   @relation(fields: [deviceId], references: [id])
+  @@index([ticketId, scannedAt])
+}
+
+model AuditEvent {
+  id          String   @id @default(uuid()) @db.Uuid
+  actorId     String?  @db.Uuid
+  action      String
+  objectType  String
+  objectId    String
+  reason      String?
+  requestId   String?
+  before      Json?
+  after       Json?
+  createdAt   DateTime @default(now())
+  actor       User?    @relation(fields: [actorId], references: [id])
+  @@index([objectType, objectId, createdAt])
+  @@index([actorId, createdAt])
+}
