@@ -8,7 +8,7 @@ export const metadata: Metadata = {
   title: "National County Sports Meet | 2026/27",
   description: "Fixtures, results, standings and stories from the National County Sports Meet in Liberia.",
 };
-export const viewport: Viewport = { themeColor: "#13296b" };
+export const viewport: Viewport = { themeColor: "#061a33" };
 
 // Shared document shell only. Public site and staff workspace each load their own styles:
 // app/(site)/layout.tsx and app/(staff)/layout.tsx.
