@@ -50,7 +50,7 @@ body { margin: 0; }
 .pub .btn-full { width: 100%; }
 
 /* ---------- Header ---------- */
-.pub .hd { position: sticky; top: 0; z-index: 50; background: linear-gradient(90deg, #0e2452, #183a7d); box-shadow: 0 8px 24px -12px #0e245280; color: var(--white); box-shadow: 0 1px 0 #ffffff1a; }
+.pub .hd { position: sticky; top: 0; z-index: 50; background: #061a33; color: var(--white); }
 .pub .hd-in { display: flex; align-items: center; gap: 28px; max-width: var(--wrap); margin: 0 auto; padding: 0 var(--gut); height: 68px; }
 .pub .hd-brand { display: flex; align-items: center; gap: 12px; flex: none; }
 .pub .hd-brand img { height: 42px; width: auto; background: var(--white); border-radius: 8px; padding: 2px; }
