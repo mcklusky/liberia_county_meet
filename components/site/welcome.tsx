@@ -12,7 +12,7 @@ export function Welcome() {
   useEffect(() => {
     const node = el.current;
     if (!node || node.hidden) return;
-    sessionStorage.setItem(KEY, "1");
+    try { sessionStorage.setItem(KEY, "1"); } catch {}
     const done = () => { node.classList.add("wl-out"); setTimeout(() => { node.hidden = true; }, 500); };
     const t = setTimeout(done, 2600);
     const skip = () => { clearTimeout(t); done(); };

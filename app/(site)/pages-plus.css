@@ -246,3 +246,6 @@
 @keyframes wl-draw { from { opacity: 1; stroke-dasharray: 0 500; } to { opacity: 1; } }
 @keyframes wl-up { from { opacity: 0; transform: translateY(12px); } }
 @media (prefers-reduced-motion: reduce) { .pub .wl { display: none; } }
+/* Safety net: the welcome screen always leaves by itself, even if its script never runs. */
+.pub .wl { animation: wl-leave .5s ease 2.9s forwards; }
+@keyframes wl-leave { to { opacity: 0; visibility: hidden; pointer-events: none; } }
